@@ -6,180 +6,127 @@
 <title>Rule Your Medieval City-State</title>
 <style>
   :root {
-    --parchment: #f4e8d0;
-    --parchment-dark: #e8d9b8;
-    --ink: #2d1e0f;
-    --brown: #6b4423;
-    --brown-light: #a67c52;
-    --gold: #b8860b;
-    --gold-bright: #ffd97a;
-    --gold-light: #fdf3d0;
-    --crimson: #8b1a1a;
-    --crimson-light: #f8e0e0;
-    --royal: #1e3a5f;
-    --royal-light: #e0e8f2;
-    --green: #4a6b2a;
-    --green-light: #e8f0dc;
-    --border: #c9b896;
-    --card: #fffaf0;
-    --radius: 10px;
+    --parchment: #f4e8d0; --parchment-dark: #e8d9b8;
+    --ink: #2d1e0f; --brown: #6b4423; --brown-light: #a67c52;
+    --gold: #b8860b; --gold-bright: #ffd97a; --gold-light: #fdf3d0;
+    --crimson: #8b1a1a; --crimson-light: #f8e0e0;
+    --royal: #1e3a5f; --royal-light: #e0e8f2;
+    --green: #4a6b2a; --green-light: #e8f0dc;
+    --border: #c9b896; --card: #fffaf0; --radius: 10px;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    margin: 0; font-family: Georgia, "Times New Roman", serif;
     background: var(--parchment);
     background-image:
       radial-gradient(circle at 20% 30%, rgba(184,134,11,0.06) 0%, transparent 50%),
       radial-gradient(circle at 80% 70%, rgba(107,68,35,0.06) 0%, transparent 50%);
-    color: var(--ink);
-    line-height: 1.6;
+    color: var(--ink); line-height: 1.6;
   }
-  /* ---------- HERO ---------- */
   .hero {
     position: relative;
     background: linear-gradient(135deg, #6b1a1a 0%, #8b1a1a 40%, #6b4423 100%);
-    color: #f4e8d0;
-    padding: 32px 24px 90px;
-    overflow: hidden;
+    color: #f4e8d0; padding: 32px 24px 90px; overflow: hidden;
     border-bottom: 4px solid var(--gold);
   }
   .hero-content { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
-  .hero h1 {
-    margin: 0 0 6px;
-    font-size: 1.7rem;
-    letter-spacing: 0.02em;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
-  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: 0.02em; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
   .hero p { margin: 0; opacity: 0.92; font-size: 0.95rem; font-style: italic; }
-  .hero-silhouette {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    width: 100%; height: 80px; display: block;
-  }
+  .hero-silhouette { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 80px; display: block; }
 
   main { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
 
-  .progress { display: flex; gap: 6px; margin: -45px 0 24px; position: relative; z-index: 3; }
-  .progress span {
-    flex: 1; height: 8px; border-radius: 4px;
-    background: rgba(255,255,255,0.3); transition: background 0.3s;
-  }
+  .progress { display: flex; gap: 6px; margin: -45px 0 20px; position: relative; z-index: 3; }
+  .progress span { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,0.3); transition: background 0.3s; }
   .progress span.done { background: var(--gold); }
   .progress span.current { background: var(--gold-bright); box-shadow: 0 0 0 2px rgba(255,217,122,0.4); }
+
+  .scene-panel {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(180deg, var(--parchment-dark), var(--parchment));
+    border: 2px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; margin: 0 0 24px;
+    box-shadow: 0 4px 14px rgba(107,68,35,0.18);
+  }
+  .scene-panel svg { display: block; width: 100%; height: auto; max-height: 240px; }
+  .scene-panel [data-layer] { opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+  .scene-panel [data-layer].visible { opacity: 1; }
+  .scene-caption {
+    background: rgba(45,30,15,0.85); color: var(--parchment);
+    padding: 8px 16px; font-size: 0.85rem; font-style: italic;
+    text-align: center; letter-spacing: 0.02em;
+  }
+  .cloud { animation: drift 22s ease-in-out infinite alternate; }
+  .cloud2 { animation: drift 28s ease-in-out infinite alternate-reverse; }
+  @keyframes drift { from { transform: translateX(-15px); } to { transform: translateX(15px); } }
+  .flag { animation: sway 2.2s ease-in-out infinite; transform-origin: 401px 140px; }
+  @keyframes sway { 0%,100% { transform: skewY(0deg); } 50% { transform: skewY(3deg); } }
+  .sword { animation: tilt 2s ease-in-out infinite; }
+  @keyframes tilt { 0%,100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+  @media (max-width: 640px) {
+    .scene-panel { position: static; }
+    .scene-panel svg { max-height: 160px; }
+    .scene-caption { font-size: 0.78rem; padding: 6px 10px; }
+  }
 
   .step { display: none; }
   .step.active { display: block; animation: fade 0.3s ease; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-  h2 {
-    font-size: 1.35rem; margin: 0 0 6px;
-    color: var(--crimson);
-    border-bottom: 2px solid var(--gold);
-    padding-bottom: 6px;
-    display: inline-block;
-  }
+  h2 { font-size: 1.35rem; margin: 0 0 6px; color: var(--crimson); border-bottom: 2px solid var(--gold); padding-bottom: 6px; display: inline-block; }
   .hint { color: var(--brown); font-size: 0.9rem; margin: 10px 0 18px; font-style: italic; }
 
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 14px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
   .option {
     background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
     padding: 16px; cursor: pointer; transition: all 0.15s; user-select: none;
     box-shadow: 1px 2px 4px rgba(107,68,35,0.1);
   }
-  .option:hover {
-    border-color: var(--gold);
-    transform: translateY(-2px);
-    box-shadow: 2px 4px 10px rgba(107,68,35,0.2);
-  }
-  .option.selected {
-    border-color: var(--crimson);
-    background: var(--gold-light);
-    box-shadow: 0 0 0 3px rgba(139,26,26,0.1);
-  }
+  .option:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 2px 4px 10px rgba(107,68,35,0.2); }
+  .option.selected { border-color: var(--crimson); background: var(--gold-light); box-shadow: 0 0 0 3px rgba(139,26,26,0.1); }
   .option.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
   .option .icon { font-size: 2.4rem; line-height: 1; display: block; margin-bottom: 8px; }
   .option h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--brown); }
   .option .meta { font-size: 0.85rem; color: var(--ink); }
-  .option .note {
-    font-size: 0.8rem; color: var(--brown-light); font-style: italic;
-    margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
-  }
-  .option .warn {
-    margin-top: 8px; font-size: 0.8rem; color: var(--crimson);
-    background: var(--crimson-light); padding: 5px 8px; border-radius: 6px;
-    border-left: 3px solid var(--crimson);
-  }
-  .option .tag {
-    display: inline-block; font-size: 0.72rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.05em;
-    padding: 2px 8px; border-radius: 10px; margin-top: 6px;
-  }
+  .option .note { font-size: 0.8rem; color: var(--brown-light); font-style: italic; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .option .warn { margin-top: 8px; font-size: 0.8rem; color: var(--crimson); background: var(--crimson-light); padding: 5px 8px; border-radius: 6px; border-left: 3px solid var(--crimson); }
+  .option .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 10px; margin-top: 6px; }
   .tag.safe { background: var(--green-light); color: var(--green); }
   .tag.risky { background: var(--gold-light); color: var(--gold); }
   .tag.danger { background: var(--crimson-light); color: var(--crimson); }
 
   label.field { display: block; margin-bottom: 16px; }
-  label.field span {
-    display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px;
-    color: var(--brown);
-  }
+  label.field span { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; color: var(--brown); }
   input[type="text"], textarea {
-    width: 100%; padding: 10px 12px;
-    border: 1.5px solid var(--border); border-radius: 8px;
-    font: inherit; background: #fff;
-    font-family: Georgia, serif;
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 8px;
+    font: inherit; background: #fff; font-family: Georgia, serif;
   }
-  input[type="text"]:focus, textarea:focus {
-    outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-light);
-  }
+  input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-light); }
   textarea { min-height: 90px; resize: vertical; }
 
-  .research-box {
-    background: var(--royal-light); border-left: 4px solid var(--royal);
-    padding: 14px 18px; border-radius: 6px; margin: 18px 0; font-size: 0.88rem;
-  }
+  .research-box { background: var(--royal-light); border-left: 4px solid var(--royal); padding: 14px 18px; border-radius: 6px; margin: 18px 0; font-size: 0.88rem; }
   .research-box strong { color: var(--royal); font-size: 0.95rem; }
   .research-box p { margin: 6px 0; }
   .research-box ul { margin: 6px 0 0; padding-left: 22px; }
   .research-box li { margin-bottom: 4px; }
-  .research-box .sources {
-    margin-top: 10px; font-style: italic; color: var(--brown-light);
-    font-size: 0.82rem; border-top: 1px dashed var(--royal); padding-top: 8px;
-  }
+  .research-box .sources { margin-top: 10px; font-style: italic; color: var(--brown-light); font-size: 0.82rem; border-top: 1px dashed var(--royal); padding-top: 8px; }
 
   .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
-  button {
-    font: inherit; font-weight: 700; padding: 10px 20px; border-radius: 8px;
-    border: none; cursor: pointer; transition: all 0.15s;
-    font-family: Georgia, serif;
-  }
+  button { font: inherit; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.15s; font-family: Georgia, serif; }
   .btn-primary { background: var(--crimson); color: var(--parchment); }
   .btn-primary:hover:not(:disabled) { background: #6b1a1a; transform: translateY(-1px); }
   .btn-secondary { background: transparent; color: var(--crimson); border: 1.5px solid var(--crimson); }
   .btn-secondary:hover:not(:disabled) { background: var(--crimson-light); }
   .btn-roll {
-    background: linear-gradient(135deg, #b8860b, #d4a017);
-    color: #2d1e0f; font-size: 1.1rem;
-    padding: 16px 36px; border-radius: 14px;
+    background: linear-gradient(135deg, #b8860b, #d4a017); color: #2d1e0f;
+    font-size: 1.1rem; padding: 16px 36px; border-radius: 14px;
     box-shadow: 0 4px 0 #8a6508; transition: transform 0.1s, box-shadow 0.1s;
   }
   .btn-roll:hover:not(:disabled) { transform: translateY(-1px); }
   .btn-roll:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #8a6508; }
   button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* ---------- SEASONS / YEARS ---------- */
-  .years-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px; margin: 20px 0;
-  }
-  .year-card {
-    background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
-    padding: 20px 16px; text-align: center; min-height: 280px;
-    transition: all 0.3s; box-shadow: 1px 2px 4px rgba(107,68,35,0.1);
-  }
+  .years-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0; }
+  .year-card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 20px 16px; text-align: center; min-height: 280px; transition: all 0.3s; box-shadow: 1px 2px 4px rgba(107,68,35,0.1); }
   .year-card.pending { background: #faf6ed; border-style: dashed; }
   .year-card.excellent { border-color: var(--green); background: linear-gradient(180deg, #fff 0%, var(--green-light) 100%); }
   .year-card.good { border-color: #6b8a3a; background: linear-gradient(180deg, #fff 0%, #f0f5e8 100%); }
@@ -187,25 +134,11 @@
   .year-card.mixed { border-color: #c49210; background: linear-gradient(180deg, #fff 0%, #fdf8e6 100%); }
   .year-card.bad { border-color: var(--crimson); background: linear-gradient(180deg, #fff 0%, #fbe8e8 100%); }
   .year-card.disaster { border-color: #5a0f0f; background: linear-gradient(180deg, #fff 0%, #f5d6d6 100%); }
-
-  .year-header {
-    font-weight: 700; font-size: 0.95rem; margin-bottom: 12px;
-    text-transform: uppercase; letter-spacing: 0.08em; color: var(--brown);
-  }
-  .year-dice {
-    display: inline-block; width: 70px; height: 70px; line-height: 70px;
-    background: #fff; border: 3px solid var(--ink); border-radius: 12px;
-    font-size: 2rem; font-weight: 800; margin-bottom: 12px;
-    box-shadow: 0 4px 0 var(--border);
-    font-family: Georgia, serif;
-  }
+  .year-header { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brown); }
+  .year-dice { display: inline-block; width: 70px; height: 70px; line-height: 70px; background: #fff; border: 3px solid var(--ink); border-radius: 12px; font-size: 2rem; font-weight: 800; margin-bottom: 12px; box-shadow: 0 4px 0 var(--border); font-family: Georgia, serif; }
   .year-dice.rolling { animation: shake 0.3s infinite; }
   .year-dice.final { border-color: var(--gold); box-shadow: 0 4px 0 #8a6508; }
-  @keyframes shake {
-    0%, 100% { transform: rotate(0) translateY(0); }
-    25% { transform: rotate(-8deg) translateY(-4px); }
-    75% { transform: rotate(8deg) translateY(-4px); }
-  }
+  @keyframes shake { 0%,100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-8deg) translateY(-4px); } 75% { transform: rotate(8deg) translateY(-4px); } }
   .year-result { font-size: 0.9rem; }
   .year-result .event-display { font-size: 1.6rem; margin-bottom: 4px; }
   .year-result .roll-display { font-size: 0.82rem; color: var(--brown-light); margin-bottom: 6px; }
@@ -213,111 +146,89 @@
   .year-result .delta-display.positive { color: var(--green); }
   .year-result .delta-display.negative { color: var(--crimson); }
   .year-result .message-display { font-size: 0.84rem; margin-top: 8px; line-height: 1.4; }
-  .match-badge {
-    display: inline-block; font-size: 0.72rem; font-weight: 700;
-    padding: 3px 10px; border-radius: 12px; margin-top: 8px;
-    background: var(--green-light); color: var(--green);
-  }
+  .match-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-top: 8px; background: var(--green-light); color: var(--green); }
   .match-badge.miss { background: var(--crimson-light); color: var(--crimson); }
   .rolling-text { color: var(--brown-light); font-style: italic; }
 
-  /* ---------- SCORE BANNER ---------- */
-  .score-banner {
-    background: linear-gradient(135deg, #2d1e0f, #6b4423);
-    color: var(--parchment);
-    padding: 16px 22px; border-radius: var(--radius); margin: 20px 0;
-    display: flex; justify-content: space-between; align-items: center;
-    border: 2px solid var(--gold);
-  }
-  .score-banner .score-label {
-    font-size: 0.8rem; opacity: 0.8;
-    text-transform: uppercase; letter-spacing: 0.1em;
-  }
+  .score-banner { background: linear-gradient(135deg, #2d1e0f, #6b4423); color: var(--parchment); padding: 16px 22px; border-radius: var(--radius); margin: 20px 0; display: flex; justify-content: space-between; align-items: center; border: 2px solid var(--gold); }
+  .score-banner .score-label { font-size: 0.8rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.1em; }
   .score-banner .score-value { font-size: 2rem; font-weight: 800; font-family: Georgia, serif; }
   .score-banner .score-value.positive { color: #b8e8a5; }
   .score-banner .score-value.negative { color: #ff9e8e; }
-  .score-bar-wrap {
-    background: rgba(255,255,255,0.2); border-radius: 6px; height: 8px;
-    margin-top: 8px; overflow: hidden;
-  }
+  .score-bar-wrap { background: rgba(255,255,255,0.2); border-radius: 6px; height: 8px; margin-top: 8px; overflow: hidden; }
   .score-bar { height: 100%; background: var(--gold-bright); transition: width 0.6s ease; }
 
-  /* ---------- CHRONICLE SUMMARY ---------- */
-  .chronicle {
-    background: var(--card);
-    border: 2px solid var(--gold);
-    border-radius: var(--radius);
-    padding: 32px 28px;
-    position: relative;
-    box-shadow: inset 0 0 40px rgba(184,134,11,0.08), 0 4px 12px rgba(107,68,35,0.15);
-  }
-  .chronicle::before {
-    content: "";
-    position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px;
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    pointer-events: none;
-    opacity: 0.4;
-  }
-  .chronicle h3 {
-    margin: 0 0 4px; color: var(--crimson);
-    font-size: 1.5rem; text-align: center;
-    font-variant: small-caps; letter-spacing: 0.05em;
-  }
-  .chronicle .subtitle {
-    text-align: center; color: var(--brown-light);
-    font-style: italic; font-size: 0.9rem; margin-bottom: 24px;
-    padding-bottom: 16px; border-bottom: 1px solid var(--border);
-  }
+  .chronicle { background: var(--card); border: 2px solid var(--gold); border-radius: var(--radius); padding: 32px 28px; position: relative; box-shadow: inset 0 0 40px rgba(184,134,11,0.08), 0 4px 12px rgba(107,68,35,0.15); }
+  .chronicle::before { content: ""; position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 1px solid var(--gold); border-radius: 6px; pointer-events: none; opacity: 0.4; }
+  .chronicle h3 { margin: 0 0 4px; color: var(--crimson); font-size: 1.5rem; text-align: center; font-variant: small-caps; letter-spacing: 0.05em; }
+  .chronicle .subtitle { text-align: center; color: var(--brown-light); font-style: italic; font-size: 0.9rem; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
   .chronicle dl { margin: 0; }
-  .chronicle dt {
-    font-weight: 700; font-size: 0.82rem; text-transform: uppercase;
-    letter-spacing: 0.05em; color: var(--brown);
-    margin-top: 16px;
-    display: flex; align-items: center; gap: 6px;
-  }
+  .chronicle dt { font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--brown); margin-top: 16px; display: flex; align-items: center; gap: 6px; }
   .chronicle dt .icon { font-size: 1.1rem; }
   .chronicle dd { margin: 4px 0 0; }
-  .chronicle .events-list {
-    display: flex; flex-direction: column; gap: 8px; margin-top: 8px;
-  }
-  .chronicle .event-item {
-    padding: 8px 12px; border-radius: 6px; font-size: 0.88rem;
-    border-left: 4px solid var(--border);
-  }
+  .chronicle .events-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .chronicle .event-item { padding: 8px 12px; border-radius: 6px; font-size: 0.88rem; border-left: 4px solid var(--border); }
   .event-item.excellent, .event-item.good { background: var(--green-light); border-left-color: var(--green); }
   .event-item.ok { background: var(--gold-light); border-left-color: var(--gold); }
   .event-item.mixed { background: #fdf8e6; border-left-color: #c49210; }
   .event-item.bad, .event-item.disaster { background: var(--crimson-light); border-left-color: var(--crimson); }
-  .chronicle .badge {
-    display: block; text-align: center;
-    font-size: 1.05rem; font-weight: 700;
-    padding: 12px 20px; border-radius: 20px;
-    margin-top: 24px;
-    font-variant: small-caps; letter-spacing: 0.05em;
-  }
+  .chronicle .badge { display: block; text-align: center; font-size: 1.05rem; font-weight: 700; padding: 12px 20px; border-radius: 20px; margin-top: 24px; font-variant: small-caps; letter-spacing: 0.05em; }
   .badge.legendary { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--ink); }
   .badge.prosperous { background: var(--green-light); color: var(--green); border: 2px solid var(--green); }
   .badge.stable { background: var(--gold-light); color: var(--gold); border: 2px solid var(--gold); }
   .badge.troubled { background: #fdf8e6; color: #c49210; border: 2px solid #c49210; }
   .badge.ruined { background: var(--crimson-light); color: var(--crimson); border: 2px solid var(--crimson); }
-
   .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .confetti { position: fixed; top: -10px; font-size: 1.5rem; animation: fall 3s linear forwards; pointer-events: none; z-index: 999; }
+  @keyframes fall { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
 
-  /* ---------- CONFETTI ---------- */
-  .confetti {
-    position: fixed; top: -10px; font-size: 1.5rem;
-    animation: fall 3s linear forwards; pointer-events: none; z-index: 999;
+  .parallel-card {
+    background: var(--card);
+    border: 2px solid var(--royal);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin-top: 20px;
+    box-shadow: 0 4px 14px rgba(30,58,95,0.12);
   }
-  @keyframes fall {
-    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  .parallel-card h3 {
+    margin: 0 0 4px; color: var(--royal);
+    font-size: 1.35rem; font-variant: small-caps;
+    letter-spacing: 0.03em;
   }
+  .parallel-card .why {
+    font-style: italic; color: var(--brown-light);
+    font-size: 0.9rem; margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .parallel-card .feature-list {
+    list-style: none; padding: 0; margin: 0 0 16px;
+  }
+  .parallel-card .feature-list li {
+    padding: 8px 12px; margin-bottom: 6px;
+    background: var(--royal-light); border-radius: 6px;
+    font-size: 0.9rem; border-left: 3px solid var(--royal);
+  }
+  .parallel-card .feature-list li strong { color: var(--royal); }
+  .parallel-card .research-prompt {
+    background: var(--gold-light); border-left: 4px solid var(--gold);
+    padding: 12px 16px; border-radius: 6px; font-size: 0.88rem;
+    margin-top: 16px;
+  }
+  .parallel-card .research-prompt strong { color: var(--gold); }
+  .parallel-card .research-prompt ul { margin: 6px 0 0; padding-left: 20px; }
+  .parallel-card .research-prompt li { margin-bottom: 4px; }
+  .parallel-card .research-prompt .sources {
+    margin-top: 8px; font-style: italic; color: var(--brown-light);
+    font-size: 0.82rem; border-top: 1px dashed var(--gold); padding-top: 6px;
+  }
+  .reveal-btn { margin-top: 16px; }
 
   @media print {
-    .hero, .progress, .nav, .actions, .hint, .research-box, .confetti { display: none !important; }
+    .hero, .progress, .nav, .actions, .hint, .research-box, .confetti, .scene-panel, .reveal-btn { display: none !important; }
     body { background: #fff; }
     main { padding: 0; max-width: 100%; }
     .chronicle { box-shadow: none; border-color: #999; }
+    .parallel-card { box-shadow: none; }
   }
 </style>
 </head>
@@ -326,196 +237,149 @@
 <header class="hero">
   <div class="hero-content">
     <h1>🏰 Rule Your Medieval City-State</h1>
-    <p>Year 8 History · Medieval Europe · Stage 4 · NSW</p>
+    <p>Year 7 History · Medieval Europe · Stage 4 · NSW</p>
   </div>
   <svg class="hero-silhouette" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,100 L0,70
-      L40,70 L40,50 L60,50 L60,70
-      L120,70 L120,40 L140,40 L140,25 L160,25 L160,40 L180,40 L180,70
-      L240,70 L240,55 L260,55 L260,70
-      L320,70 L320,45 L340,45 L340,25 L360,25 L360,45 L380,45 L380,70
-      L440,70 L440,60 L460,60 L460,70
-      L560,70 L560,35 L580,35 L580,20 L600,20 L600,35 L620,35 L620,70
-      L680,70 L680,55 L700,55 L700,70
-      L780,70 L780,40 L800,40 L800,25 L820,25 L820,40 L840,40 L840,70
-      L920,70 L920,60 L940,60 L940,70
-      L1040,70 L1040,45 L1060,45 L1060,30 L1080,30 L1080,45 L1100,45 L1100,70
-      L1160,70 L1160,60 L1180,60 L1180,70
-      L1200,70 L1200,100 Z" fill="rgba(0,0,0,0.2)"/>
+    <path d="M0,100 L0,70 L40,70 L40,50 L60,50 L60,70 L120,70 L120,40 L140,40 L140,25 L160,25 L160,40 L180,40 L180,70 L240,70 L240,55 L260,55 L260,70 L320,70 L320,45 L340,45 L340,25 L360,25 L360,45 L380,45 L380,70 L440,70 L440,60 L460,60 L460,70 L560,70 L560,35 L580,35 L580,20 L600,20 L600,35 L620,35 L620,70 L680,70 L680,55 L700,55 L700,70 L780,70 L780,40 L800,40 L800,25 L820,25 L820,40 L840,40 L840,70 L920,70 L920,60 L940,60 L940,70 L1040,70 L1040,45 L1060,45 L1060,30 L1080,30 L1080,45 L1100,45 L1100,70 L1160,70 L1160,60 L1180,60 L1180,70 L1200,70 L1200,100 Z" fill="rgba(0,0,0,0.2)"/>
   </svg>
 </header>
 
 <main>
   <div class="progress" id="progress"></div>
 
-  <!-- STEP 1 -->
+  <div class="scene-panel" aria-label="Your city-state, drawn as you build it">
+    <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid meet" id="sceneSvg" role="img">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8c5d8"/><stop offset="100%" stop-color="#e8d9b8"/></linearGradient>
+        <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a9a6a"/><stop offset="100%" stop-color="#4a6b3a"/></linearGradient>
+        <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ba3c5"/><stop offset="100%" stop-color="#3a7a9a"/></linearGradient>
+        <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4c8a8"/><stop offset="100%" stop-color="#a89878"/></linearGradient>
+      </defs>
+      <rect width="800" height="260" fill="url(#skyGrad)"/>
+      <circle cx="680" cy="50" r="28" fill="#ffd97a" opacity="0.75"><animate attributeName="opacity" values="0.6;0.9;0.6" dur="5s" repeatCount="indefinite"/></circle>
+      <g class="cloud" opacity="0.75"><ellipse cx="150" cy="55" rx="45" ry="16" fill="#fff"/><ellipse cx="190" cy="48" rx="35" ry="14" fill="#fff"/><ellipse cx="115" cy="50" rx="30" ry="12" fill="#fff"/></g>
+      <g class="cloud2" opacity="0.55"><ellipse cx="500" cy="40" rx="50" ry="14" fill="#fff"/><ellipse cx="540" cy="34" rx="32" ry="11" fill="#fff"/></g>
+      <path d="M0,180 Q150,110 300,150 T600,130 T800,160 L800,260 L0,260 Z" fill="url(#hillGrad)" opacity="0.6"/>
+
+      <g data-layer="loc-river">
+        <rect x="0" y="200" width="800" height="60" fill="url(#waterGrad)"/>
+        <g opacity="0.45" stroke="#fff" stroke-width="1.5" fill="none">
+          <path d="M50,220 q20,-5 40,0 t40,0"><animate attributeName="d" values="M50,220 q20,-5 40,0 t40,0;M50,223 q20,-3 40,0 t40,0;M50,220 q20,-5 40,0 t40,0" dur="4s" repeatCount="indefinite"/></path>
+          <path d="M300,235 q25,-4 50,0 t50,0"/><path d="M580,225 q25,-5 50,0 t50,0"/>
+        </g>
+        <path d="M380,200 Q420,168 460,200" fill="none" stroke="#8a6a3a" stroke-width="6"/><rect x="395" y="195" width="50" height="4" fill="#8a6a3a"/>
+      </g>
+      <g data-layer="loc-coast">
+        <rect x="0" y="190" width="800" height="70" fill="url(#waterGrad)"/>
+        <path d="M0,190 Q100,175 200,190 T400,190 L400,260 L0,260 Z" fill="#e8d9a8"/>
+        <g transform="translate(640,210)"><path d="M-25,0 L25,0 L15,12 L-15,12 Z" fill="#6b4423"/><rect x="-2" y="-28" width="4" height="28" fill="#6b4423"/><path d="M2,-26 L25,-8 L2,-8 Z" fill="#f4e8d0"/></g>
+        <g opacity="0.3" stroke="#fff" stroke-width="1.5" fill="none"><path d="M520,225 q30,-4 60,0 t60,0"/><path d="M200,240 q30,-3 60,0 t60,0"/></g>
+      </g>
+      <g data-layer="loc-hilltop"><path d="M100,260 Q300,80 500,140 L800,260 Z" fill="#5a7a4a"/><path d="M180,260 Q340,120 480,180 L800,260 Z" fill="#6a8a5a" opacity="0.7"/><path d="M40,220 L160,140 L200,220 Z" fill="#4a6a3a" opacity="0.5"/></g>
+      <g data-layer="loc-valley"><rect x="0" y="200" width="800" height="60" fill="#8ab87a"/><path d="M0,200 Q200,180 400,195 T800,200 L800,225 L0,225 Z" fill="#a8d098" opacity="0.7"/><g stroke="#5a7a3a" stroke-width="1.5"><path d="M50,230 q3,-12 0,-20 M50,230 q-3,-12 0,-20 M120,235 q3,-12 0,-20 M120,235 q-3,-12 0,-20"/><path d="M600,230 q3,-12 0,-20 M600,230 q-3,-12 0,-20 M680,235 q3,-12 0,-20"/></g></g>
+      <g data-layer="loc-forest"><rect x="0" y="200" width="800" height="60" fill="#4a6a3a"/><g fill="#2d4a2d"><polygon points="80,200 100,150 120,200"/><polygon points="130,200 155,135 180,200"/><polygon points="200,200 220,155 240,200"/><polygon points="600,200 625,140 650,200"/><polygon points="680,200 700,155 720,200"/><polygon points="740,200 760,150 780,200"/></g></g>
+
+      <g data-layer="city">
+        <rect x="270" y="175" width="260" height="50" fill="url(#stoneGrad)" stroke="#7a6a4a" stroke-width="1.5"/>
+        <g fill="url(#stoneGrad)" stroke="#7a6a4a" stroke-width="1"><rect x="270" y="165" width="20" height="12"/><rect x="300" y="165" width="20" height="12"/><rect x="330" y="165" width="20" height="12"/><rect x="450" y="165" width="20" height="12"/><rect x="480" y="165" width="20" height="12"/><rect x="510" y="165" width="20" height="12"/></g>
+        <rect x="380" y="160" width="40" height="65" fill="#c4b494" stroke="#7a6a4a" stroke-width="1.5"/><path d="M385,225 L385,195 Q400,180 415,195 L415,225 Z" fill="#4a3a2a"/>
+        <rect x="260" y="150" width="26" height="75" fill="#c4b494" stroke="#7a6a4a" stroke-width="1.5"/><polygon points="255,150 273,130 291,150" fill="#8b1a1a"/>
+        <rect x="514" y="150" width="26" height="75" fill="#c4b494" stroke="#7a6a4a" stroke-width="1.5"/><polygon points="509,150 527,130 545,150" fill="#8b1a1a"/>
+        <rect x="398" y="130" width="3" height="30" fill="#4a3a2a"/><path class="flag" d="M401,132 L430,138 L401,148 Z" fill="#8b1a1a"/>
+      </g>
+
+      <g data-layer="strat-walls"><rect x="270" y="140" width="260" height="8" fill="#a89878"/><rect x="290" y="125" width="14" height="20" fill="#a89878" stroke="#7a6a4a"/><rect x="330" y="125" width="14" height="20" fill="#a89878" stroke="#7a6a4a"/><rect x="456" y="125" width="14" height="20" fill="#a89878" stroke="#7a6a4a"/><rect x="496" y="125" width="14" height="20" fill="#a89878" stroke="#7a6a4a"/></g>
+      <g data-layer="strat-army"><rect x="560" y="180" width="60" height="35" fill="#8a6a4a"/><polygon points="555,180 590,160 625,180" fill="#6a4a2a"/><g transform="translate(650,195)"><circle cx="0" cy="0" r="7" fill="#d4b8a8"/><path d="M-8,10 L8,10 L6,35 L-6,35 Z" fill="#8b1a1a"/><rect x="8" y="0" width="2" height="30" fill="#4a3a2a"/><polygon points="10,0 20,4 10,8" fill="#d4d4d4"/></g></g>
+      <g data-layer="strat-guilds"><rect x="560" y="195" width="70" height="20" fill="#a8845a"/><path d="M555,195 L595,180 L635,195 Z" fill="#8b1a1a"/><rect x="650" y="195" width="70" height="20" fill="#a8845a"/><path d="M645,195 L685,180 L725,195 Z" fill="#b8860b"/><circle cx="600" cy="170" r="8" fill="#ffd97a" stroke="#b8860b" stroke-width="2"><animate attributeName="r" values="8;9;8" dur="2s" repeatCount="indefinite"/></circle></g>
+      <g data-layer="strat-farming"><rect x="560" y="185" width="50" height="30" fill="#8b5a3a"/><polygon points="555,185 585,165 615,185" fill="#6a4a2a"/><rect x="580" y="195" width="10" height="20" fill="#4a3a2a"/><g stroke="#d4a03a" stroke-width="1.5" transform="translate(640,190)"><path d="M0,30 q2,-10 0,-20 M0,30 q-2,-10 0,-20 M0,30 q5,-8 3,-18"/><path d="M20,30 q2,-10 0,-20 M20,30 q-2,-10 0,-20"/><path d="M40,30 q2,-10 0,-20 M40,30 q-2,-10 0,-20"/></g></g>
+      <g data-layer="strat-church"><rect x="560" y="170" width="55" height="45" fill="#d4c8a8" stroke="#7a6a4a"/><polygon points="587,120 570,170 604,170" fill="#6b4423"/><circle cx="587" cy="115" r="4" fill="#b8860b"/><path d="M585,105 L589,105 M587,103 L587,110" stroke="#b8860b" stroke-width="2"/><path d="M580,190 Q587,180 594,190 L594,210 L580,210 Z" fill="#6ba3c5"/></g>
+      <g data-layer="strat-marriage"><rect x="560" y="160" width="3" height="55" fill="#4a3a2a"/><path d="M563,165 L610,172 L563,185 Z" fill="#1e3a5f"/><path d="M563,190 L610,197 L563,210 Z" fill="#8b1a1a"/><circle cx="640" cy="185" r="8" fill="none" stroke="#b8860b" stroke-width="2"/><circle cx="652" cy="185" r="8" fill="none" stroke="#b8860b" stroke-width="2"/></g>
+      <g data-layer="strat-hospitals"><rect x="560" y="185" width="45" height="30" fill="#d4e8d8" stroke="#4a6b2a"/><polygon points="555,185 582,170 610,185" fill="#4a6b2a"/><path d="M580,192 L588,192 M584,188 L584,196" stroke="#8b1a1a" stroke-width="3"/><g transform="translate(650,195)"><circle cx="0" cy="0" r="6" fill="#2d1e0f"/><path d="M-3,-3 L3,-3 L1,3 L-1,3 Z" fill="#f4e8d0"/><path d="M-6,6 L6,6 L4,25 L-4,25 Z" fill="#2d1e0f"/></g></g>
+
+      <g data-layer="ruler-monarch"><rect x="355" y="235" width="90" height="8" fill="#8a6a3a"/><g transform="translate(400,190)"><circle cx="0" cy="0" r="14" fill="#f4c8a8"/><path d="M-15,-8 L-8,-20 L0,-14 L8,-20 L15,-8 L12,-6 L-12,-6 Z" fill="#ffd97a" stroke="#b8860b"/><circle cx="-3" cy="-2" r="1.5" fill="#2d1e0f"/><circle cx="3" cy="-2" r="1.5" fill="#2d1e0f"/><path d="M-25,45 L25,45 L20,15 Q0,10 -20,15 Z" fill="#8b1a1a"/><path d="M-5,15 L5,15 L3,30 L-3,30 Z" fill="#ffd97a"/></g></g>
+      <g data-layer="ruler-council"><rect x="340" y="235" width="120" height="8" fill="#8a6a3a"/><g transform="translate(375,200)"><circle cx="0" cy="0" r="10" fill="#e8b898"/><path d="M-12,35 L12,35 L10,12 L-10,12 Z" fill="#1e3a5f"/></g><g transform="translate(400,195)"><circle cx="0" cy="0" r="11" fill="#f4c8a8"/><path d="M-13,40 L13,40 L11,13 L-11,13 Z" fill="#6b4423"/><circle cx="-3" cy="-2" r="1.5" fill="#2d1e0f"/><circle cx="3" cy="-2" r="1.5" fill="#2d1e0f"/></g><g transform="translate(425,200)"><circle cx="0" cy="0" r="10" fill="#f4d8b8"/><path d="M-12,35 L12,35 L10,12 L-10,12 Z" fill="#4a6b2a"/></g></g>
+      <g data-layer="ruler-bishop"><rect x="355" y="235" width="90" height="8" fill="#8a6a3a"/><g transform="translate(400,190)"><circle cx="0" cy="0" r="14" fill="#f4c8a8"/><polygon points="-14,-8 0,-30 14,-8" fill="#fff" stroke="#b8860b"/><circle cx="-3" cy="-2" r="1.5" fill="#2d1e0f"/><circle cx="3" cy="-2" r="1.5" fill="#2d1e0f"/><path d="M-25,45 L25,45 L20,15 Q0,10 -20,15 Z" fill="#d4c8a8"/><path d="M-5,15 L5,15 L3,30 L-3,30 Z" fill="#8b1a1a"/></g></g>
+      <g data-layer="ruler-merchant"><rect x="355" y="235" width="90" height="8" fill="#8a6a3a"/><g transform="translate(400,190)"><circle cx="0" cy="0" r="14" fill="#e8b898"/><path d="M-15,-6 Q0,-16 15,-6 L13,0 L-13,0 Z" fill="#6b4423"/><circle cx="-3" cy="-2" r="1.5" fill="#2d1e0f"/><circle cx="3" cy="-2" r="1.5" fill="#2d1e0f"/><path d="M-25,45 L25,45 L20,15 Q0,10 -20,15 Z" fill="#4a6b2a"/><g transform="translate(22,5)"><rect x="-1" y="-8" width="2" height="20" fill="#b8860b"/><circle cx="0" cy="-10" r="3" fill="#ffd97a"/><path d="M-10,0 L10,0 M-10,0 L-8,5 M10,0 L8,5" stroke="#b8860b" stroke-width="1.5"/><path d="M-12,5 L-4,5 M4,5 L12,5" stroke="#b8860b" stroke-width="1.5"/></g></g></g>
+
+      <g data-layer="crisis-war" transform="translate(130,55)"><g class="sword"><path d="M-18,18 L18,-18 M-18,-18 L18,18" stroke="#c4c4c4" stroke-width="3" stroke-linecap="round"/><path d="M-6,6 L-2,2 M6,-6 L2,-2 M-6,-6 L-2,-2 M6,6 L2,2" stroke="#8a6a3a" stroke-width="2"/></g></g>
+      <g data-layer="crisis-fortify" transform="translate(130,55)"><path d="M0,-22 L20,-14 L20,8 Q20,22 0,28 Q-20,22 -20,8 L-20,-14 Z" fill="#1e3a5f" stroke="#b8860b" stroke-width="2"/><path d="M-8,-2 L0,8 L10,-8" stroke="#ffd97a" stroke-width="2.5" fill="none"/></g>
+      <g data-layer="crisis-alliance" transform="translate(130,55)"><circle cx="-8" cy="0" r="10" fill="none" stroke="#b8860b" stroke-width="3"/><circle cx="8" cy="0" r="10" fill="none" stroke="#b8860b" stroke-width="3"/></g>
+      <g data-layer="crisis-tribute" transform="translate(130,55)"><path d="M-16,0 Q-16,-14 0,-14 Q16,-14 16,0 L16,14 L-16,14 Z" fill="#b8860b"/><circle cx="0" cy="4" r="4" fill="#ffd97a"/></g>
+      <g data-layer="crisis-pope" transform="translate(130,55)"><path d="M0,-20 L0,20 M-10,-10 L10,-10 M-10,2 L10,2 M-10,14 L10,14" stroke="#b8860b" stroke-width="3"/></g>
+      <g data-layer="crisis-mercenary" transform="translate(130,55)"><path d="M-15,-15 Q15,-15 15,15 M-15,-15 L-15,15 M-18,12 L-15,15 L-12,12" stroke="#4a3a2a" stroke-width="3" fill="none"/><path d="M15,15 L10,10 M15,15 L10,20" stroke="#4a3a2a" stroke-width="2"/></g>
+
+      <g data-layer="year-1" transform="translate(730,90)"><circle r="15" fill="#fff" stroke="#b8860b" stroke-width="2"/><text class="year-icon" text-anchor="middle" dy="6" font-size="15">?</text></g>
+      <g data-layer="year-2" transform="translate(730,132)"><circle r="15" fill="#fff" stroke="#b8860b" stroke-width="2"/><text class="year-icon" text-anchor="middle" dy="6" font-size="15">?</text></g>
+      <g data-layer="year-3" transform="translate(730,174)"><circle r="15" fill="#fff" stroke="#b8860b" stroke-width="2"/><text class="year-icon" text-anchor="middle" dy="6" font-size="15">?</text></g>
+    </svg>
+    <div class="scene-caption" id="sceneCaption">Your city-state awaits your first decision…</div>
+  </div>
+
   <section class="step active" data-step="0">
     <h2>I. Found Your City-State</h2>
     <p class="hint">It is the year 1200. You have been granted a charter to establish a city-state. Name it, and name yourself.</p>
-    <label class="field">
-      <span>Name of your city-state</span>
-      <input type="text" id="cityName" placeholder="e.g. Castelverde, Ravensburg, Portostella" maxlength="60">
-    </label>
-    <label class="field">
-      <span>Your name and title</span>
-      <input type="text" id="rulerName" placeholder="e.g. Duke Aldric, Lady Isabella, the Council of Seven" maxlength="80">
-    </label>
-    <div class="nav">
-      <span></span>
-      <button class="btn-primary" id="next0" disabled>Next →</button>
-    </div>
+    <label class="field"><span>Name of your city-state</span><input type="text" id="cityName" placeholder="e.g. Castelverde, Ravensburg, Portostella" maxlength="60"></label>
+    <label class="field"><span>Your name and title</span><input type="text" id="rulerName" placeholder="e.g. Duke Aldric, Lady Isabella, the Council of Seven" maxlength="80"></label>
+    <div class="nav"><span></span><button class="btn-primary" id="next0" disabled>Next →</button></div>
   </section>
 
-  <!-- STEP 2 -->
   <section class="step" data-step="1">
     <h2>II. Choose Your Location</h2>
     <p class="hint">Geography shapes everything. Where will you build your city?</p>
     <div class="grid" id="locationGrid"></div>
     <div id="locationResearch" style="display:none;">
-      <div class="research-box">
-        <strong>📜 Chronicle your decision</strong>
-        <p>Before you continue, do a quick search and explain why this location would help your city thrive.</p>
-        <ul>
-          <li>What natural resources or defences does this location offer?</li>
-          <li>How did real medieval cities use geography (e.g. rivers for trade, hills for defence)?</li>
-          <li>What risks does this location face?</li>
-        </ul>
-        <div class="sources">Suggested sources: Britannica — Medieval Cities; BBC Bitesize — Medieval Life; your textbook.</div>
-      </div>
-      <label class="field">
-        <span>Your justification</span>
-        <textarea id="justifyLocation" placeholder="I chose this location because..."></textarea>
-      </label>
+      <div class="research-box"><strong>📜 Chronicle your decision</strong><p>Before you continue, do a quick search and explain why this location would help your city thrive.</p><ul><li>What natural resources or defences does this location offer?</li><li>How did real medieval cities use geography (e.g. rivers for trade, hills for defence)?</li><li>What risks does this location face?</li></ul><div class="sources">Suggested sources: Britannica — Medieval Cities; BBC Bitesize — Medieval Life; your textbook.</div></div>
+      <label class="field"><span>Your justification</span><textarea id="justifyLocation" placeholder="I chose this location because..."></textarea></label>
     </div>
-    <div class="nav">
-      <button class="btn-secondary" data-back>← Back</button>
-      <button class="btn-primary" id="next1" disabled>Next →</button>
-    </div>
+    <div class="nav"><button class="btn-secondary" data-back>← Back</button><button class="btn-primary" id="next1" disabled>Next →</button></div>
   </section>
 
-  <!-- STEP 3 -->
   <section class="step" data-step="2">
     <h2>III. Choose Your Rule</h2>
     <p class="hint">Who holds power in your city? Each ruler brings strengths and risks.</p>
     <div class="grid" id="rulerGrid"></div>
     <div id="rulerResearch" style="display:none;">
-      <div class="research-box">
-        <strong>📜 Chronicle your decision</strong>
-        <p>Explain how your chosen ruler would govern and why this system suits your city.</p>
-        <ul>
-          <li>What powers did this type of ruler have in medieval Europe?</li>
-          <li>How did rulers justify their authority (divine right, election, the Church)?</li>
-          <li>What tensions existed between rulers, nobles, the Church and townspeople?</li>
-        </ul>
-        <div class="sources">Suggested sources: Britannica — Feudalism; BBC Bitesize — Medieval Kings and the Church; British Library — Medieval Government.</div>
-      </div>
-      <label class="field">
-        <span>Your justification</span>
-        <textarea id="justifyRuler" placeholder="This form of rule suits my city because..."></textarea>
-      </label>
+      <div class="research-box"><strong>📜 Chronicle your decision</strong><p>Explain how your chosen ruler would govern and why this system suits your city.</p><ul><li>What powers did this type of ruler have in medieval Europe?</li><li>How did rulers justify their authority (divine right, election, the Church)?</li><li>What tensions existed between rulers, nobles, the Church and townspeople?</li></ul><div class="sources">Suggested sources: Britannica — Feudalism; BBC Bitesize — Medieval Kings and the Church; British Library — Medieval Government.</div></div>
+      <label class="field"><span>Your justification</span><textarea id="justifyRuler" placeholder="This form of rule suits my city because..."></textarea></label>
     </div>
-    <div class="nav">
-      <button class="btn-secondary" data-back>← Back</button>
-      <button class="btn-primary" id="next2" disabled>Next →</button>
-    </div>
+    <div class="nav"><button class="btn-secondary" data-back>← Back</button><button class="btn-primary" id="next2" disabled>Next →</button></div>
   </section>
 
-  <!-- STEP 4 -->
   <section class="step" data-step="3">
     <h2>IV. Your Grand Strategy</h2>
     <p class="hint">Every ruler must choose where to invest the city's wealth. What is your signature strategy for the first years of your reign?</p>
     <div class="grid" id="strategyGrid"></div>
     <div id="strategyResearch" style="display:none;">
-      <div class="research-box">
-        <strong>📜 Chronicle your decision</strong>
-        <p>Find evidence that this strategy worked in a real medieval city or kingdom.</p>
-        <ul>
-          <li>Which medieval city or ruler used this strategy successfully?</li>
-          <li>What was the cost, and how long did it take to pay off?</li>
-          <li>What threats did this strategy protect against — or leave the city open to?</li>
-        </ul>
-        <div class="sources">Suggested sources: BBC Bitesize — Medieval Castles and Warfare; British Library — Medieval Trade; Britannica — Crusades; Metropolitan Museum of Art — Medieval Art.</div>
-      </div>
-      <label class="field">
-        <span>Your justification</span>
-        <textarea id="justifyStrategy" placeholder="This strategy will protect/prosper my city because... For example, in [real city]..."></textarea>
-      </label>
+      <div class="research-box"><strong>📜 Chronicle your decision</strong><p>Find evidence that this strategy worked in a real medieval city or kingdom.</p><ul><li>Which medieval city or ruler used this strategy successfully?</li><li>What was the cost, and how long did it take to pay off?</li><li>What threats did this strategy protect against — or leave the city open to?</li></ul><div class="sources">Suggested sources: BBC Bitesize — Medieval Castles and Warfare; British Library — Medieval Trade; Britannica — Crusades; Metropolitan Museum of Art — Medieval Art.</div></div>
+      <label class="field"><span>Your justification</span><textarea id="justifyStrategy" placeholder="This strategy will protect/prosper my city because... For example, in [real city]..."></textarea></label>
     </div>
-    <div class="nav">
-      <button class="btn-secondary" data-back>← Back</button>
-      <button class="btn-primary" id="next3" disabled>Next →</button>
-    </div>
+    <div class="nav"><button class="btn-secondary" data-back>← Back</button><button class="btn-primary" id="next3" disabled>Next →</button></div>
   </section>
 
-  <!-- STEP 5: CRISIS -->
   <section class="step" data-step="4">
     <h2>V. The Crisis</h2>
     <p class="hint">Word arrives from the neighbouring city-state of <strong>Verano</strong>. Their lord demands 1,000 gold marks in tribute — or he will march on your walls by spring. Your council gathers in the great hall.</p>
     <div class="grid" id="crisisGrid"></div>
     <div id="crisisResearch" style="display:none;">
-      <div class="research-box">
-        <strong>📜 Chronicle your decision</strong>
-        <p>Justify your response to the ultimatum using historical evidence.</p>
-        <ul>
-          <li>What happened in real medieval sieges and wars between city-states?</li>
-          <li>What did treaties, marriages or tribute payments achieve in medieval Europe?</li>
-          <li>What were the costs of war for ordinary people (peasants, merchants, soldiers)?</li>
-        </ul>
-        <div class="sources">Suggested sources: Britannica — Siege Warfare; BBC Bitesize — The Crusades; British Library — Medieval Diplomacy; your textbook.</div>
-      </div>
-      <label class="field">
-        <span>Your justification</span>
-        <textarea id="justifyCrisis" placeholder="I chose this response because... For example, in [real example]..."></textarea>
-      </label>
+      <div class="research-box"><strong>📜 Chronicle your decision</strong><p>Justify your response to the ultimatum using historical evidence.</p><ul><li>What happened in real medieval sieges and wars between city-states?</li><li>What did treaties, marriages or tribute payments achieve in medieval Europe?</li><li>What were the costs of war for ordinary people (peasants, merchants, soldiers)?</li></ul><div class="sources">Suggested sources: Britannica — Siege Warfare; BBC Bitesize — The Crusades; British Library — Medieval Diplomacy; your textbook.</div></div>
+      <label class="field"><span>Your justification</span><textarea id="justifyCrisis" placeholder="I chose this response because... For example, in [real example]..."></textarea></label>
     </div>
-    <div class="nav">
-      <button class="btn-secondary" data-back>← Back</button>
-      <button class="btn-primary" id="next4" disabled>Begin your reign →</button>
-    </div>
+    <div class="nav"><button class="btn-secondary" data-back>← Back</button><button class="btn-primary" id="next4" disabled>Begin your reign →</button></div>
   </section>
 
-  <!-- STEP 6: THREE YEARS -->
   <section class="step" data-step="5">
     <h2>VI. Three Years of Your Reign</h2>
     <p class="hint">Each year brings an event that tests your city. Roll the d20 once per year to see how your choices hold up.</p>
-
-    <div class="score-banner">
-      <div style="flex:1;">
-        <div class="score-label">Legacy of your reign</div>
-        <div class="score-bar-wrap"><div class="score-bar" id="runningBar" style="width: 0%"></div></div>
-      </div>
-      <div class="score-value" id="runningScore" style="margin-left:20px;">0</div>
+    <div class="score-banner"><div style="flex:1;"><div class="score-label">Legacy of your reign</div><div class="score-bar-wrap"><div class="score-bar" id="runningBar" style="width: 0%"></div></div></div><div class="score-value" id="runningScore" style="margin-left:20px;">0</div></div>
+    <div class="years-grid">
+      <div class="year-card pending" id="year-1"><div class="year-header">⚔️ Year 1</div><div class="year-dice">?</div><div class="year-result"><span class="rolling-text">Awaiting your fate</span></div></div>
+      <div class="year-card pending" id="year-2"><div class="year-header">🛡️ Year 2</div><div class="year-dice">?</div><div class="year-result"><span class="rolling-text">Awaiting your fate</span></div></div>
+      <div class="year-card pending" id="year-3"><div class="year-header">👑 Year 3</div><div class="year-dice">?</div><div class="year-result"><span class="rolling-text">Awaiting your fate</span></div></div>
     </div>
-
-    <div class="years-grid" id="yearsGrid">
-      <div class="year-card pending" id="year-1">
-        <div class="year-header">⚔️ Year 1</div>
-        <div class="year-dice">?</div>
-        <div class="year-result"><span class="rolling-text">Awaiting your fate</span></div>
-      </div>
-      <div class="year-card pending" id="year-2">
-        <div class="year-header">🛡️ Year 2</div>
-        <div class="year-dice">?</div>
-        <div class="year-result"><span class="rolling-text">Awaiting your fate</span></div>
-      </div>
-      <div class="year-card pending" id="year-3">
-        <div class="year-header">👑 Year 3</div>
-        <div class="year-dice">?</div>
-        <div class="year-result"><span class="rolling-text">Awaiting your fate</span></div>
-      </div>
-    </div>
-
-    <div style="text-align:center; margin-top: 10px;">
-      <button class="btn-roll" id="rollBtn">Roll Year 1 🎲</button>
-    </div>
-
-    <div class="nav">
-      <button class="btn-secondary" data-back>← Back</button>
-      <button class="btn-primary" id="next5" disabled>Write the Chronicle →</button>
-    </div>
+    <div style="text-align:center; margin-top: 10px;"><button class="btn-roll" id="rollBtn">Roll Year 1 🎲</button></div>
+    <div class="nav"><button class="btn-secondary" data-back>← Back</button><button class="btn-primary" id="next5" disabled>Write the Chronicle →</button></div>
   </section>
 
-  <!-- STEP 7: CHRONICLE -->
   <section class="step" data-step="6">
     <h2>VII. Your Chronicle</h2>
     <p class="hint">Review the record of your reign, then present or print it.</p>
@@ -526,6 +390,23 @@
       <button class="btn-secondary" id="restartBtn">Start a new reign</button>
     </div>
     <p class="hint" id="copyMsg" style="margin-top:10px;color:var(--green);display:none;">Copied to clipboard.</p>
+    <div class="nav"><span></span><button class="btn-primary" id="next6">Continue to reflection →</button></div>
+  </section>
+
+  <section class="step" data-step="7">
+    <h2>VIII. Reflection & Historical Parallel</h2>
+    <p class="hint">Your reign is over. Before you finish, think carefully about how your decisions shaped your city's fate — then discover a real medieval city that faced similar choices.</p>
+
+    <label class="field">
+      <span>1. How did your decisions lead to the outcome?</span>
+      <textarea id="reflectionText" placeholder="I chose [strategy] because... In Year 1, [event] happened, which showed... The biggest turning point was... If I ruled again, I would..."></textarea>
+    </label>
+
+    <button type="button" class="btn-primary reveal-btn" id="revealParallelBtn">Reveal your historical parallel →</button>
+    <p id="reflectionError" class="hint" style="display:none;color:var(--crimson);background:var(--crimson-light);padding:8px 12px;border-radius:6px;border-left:3px solid var(--crimson);"></p>
+    <div id="parallelResult" style="display:none;"></div>
+
+    <div class="nav"><button class="btn-secondary" data-back>← Back to Chronicle</button><button class="btn-secondary" id="restartBtn2">Start a new reign</button></div>
   </section>
 </main>
 
@@ -534,146 +415,166 @@
 // DATA
 // =====================================================
 const locations = [
-  { id: "coastal", name: "Coastal Port", icon: "⚓",
-    desc: "A natural harbour on a sheltered bay. Ships can come and go year-round.",
-    note: "Trade is easy — but so is invasion from the sea.",
-    risk: "High risk of naval raids" },
-  { id: "river", name: "River Crossing", icon: "🌉",
-    desc: "A wide river with a ford and a bridge. Roads converge here.",
-    note: "Trade, water and travel all in one — but floods are a threat.",
-    risk: "Flooding in wet years" },
-  { id: "hilltop", name: "Hilltop Fortress", icon: "⛰️",
-    desc: "A steep hill with natural stone. Easily defended, hard to attack.",
-    note: "Nearly impregnable — but wells are deep and farming is hard.",
-    risk: "Water scarcity and isolation" },
-  { id: "valley", name: "Fertile Valley", icon: "🌾",
-    desc: "Rich farmland fed by seasonal streams. Harvests are abundant.",
-    note: "Food is plentiful — but wealth attracts raiders.",
-    risk: "Vulnerable to raiding" },
-  { id: "forest", name: "Forest Edge", icon: "🌲",
-    desc: "Dense woodland with timber, game and charcoal. Easy to hide in.",
-    note: "Resources and concealment — but trade routes are poor.",
-    risk: "Poor trade and slow communication" }
+  { id: "coastal", name: "Coastal Port", icon: "⚓", desc: "A natural harbour on a sheltered bay. Ships can come and go year-round.", note: "Trade is easy — but so is invasion from the sea.", risk: "High risk of naval raids" },
+  { id: "river", name: "River Crossing", icon: "🌉", desc: "A wide river with a ford and a bridge. Roads converge here.", note: "Trade, water and travel all in one — but floods are a threat.", risk: "Flooding in wet years" },
+  { id: "hilltop", name: "Hilltop Fortress", icon: "⛰️", desc: "A steep hill with natural stone. Easily defended, hard to attack.", note: "Nearly impregnable — but wells are deep and farming is hard.", risk: "Water scarcity and isolation" },
+  { id: "valley", name: "Fertile Valley", icon: "🌾", desc: "Rich farmland fed by seasonal streams. Harvests are abundant.", note: "Food is plentiful — but wealth attracts raiders.", risk: "Vulnerable to raiding" },
+  { id: "forest", name: "Forest Edge", icon: "🌲", desc: "Dense woodland with timber, game and charcoal. Easy to hide in.", note: "Resources and concealment — but trade routes are poor.", risk: "Poor trade and slow communication" }
 ];
 
 const rulers = [
-  { id: "monarch", name: "Hereditary Monarch", icon: "👑",
-    desc: "One ruler, passed down by bloodline. Commands loyalty and an army.",
-    note: "Strong — but the succession is a weakness.",
-    tag: "Risky", tagClass: "risky" },
-  { id: "council", name: "Council of Nobles", icon: "🏛️",
-    desc: "A council of the leading families shares power. Decisions are debated.",
-    note: "Stable — but factions quarrel and slow your hand.",
-    tag: "Safe", tagClass: "safe" },
-  { id: "bishop", name: "Prince-Bishop", icon: "⛪",
-    desc: "A senior churchman rules as both bishop and lord. The Church backs you.",
-    note: "Papal support — but the Pope expects obedience.",
-    tag: "Risky", tagClass: "risky" },
-  { id: "merchant", name: "Merchant Republic", icon: "⚖️",
-    desc: "Wealthy guilds and merchants elect a ruling council. Trade is king.",
-    note: "Wealthy — but the common people may grow restless.",
-    tag: "Risky", tagClass: "risky" }
+  { id: "monarch", name: "Hereditary Monarch", icon: "👑", desc: "One ruler, passed down by bloodline. Commands loyalty and an army.", note: "Strong — but the succession is a weakness.", tag: "Risky", tagClass: "risky" },
+  { id: "council", name: "Council of Nobles", icon: "🏛️", desc: "A council of the leading families shares power. Decisions are debated.", note: "Stable — but factions quarrel and slow your hand.", tag: "Safe", tagClass: "safe" },
+  { id: "bishop", name: "Prince-Bishop", icon: "⛪", desc: "A senior churchman rules as both bishop and lord. The Church backs you.", note: "Papal support — but the Pope expects obedience.", tag: "Risky", tagClass: "risky" },
+  { id: "merchant", name: "Merchant Republic", icon: "⚖️", desc: "Wealthy guilds and merchants elect a ruling council. Trade is king.", note: "Wealthy — but the common people may grow restless.", tag: "Risky", tagClass: "risky" }
 ];
 
 const strategies = [
-  { id: "walls", name: "Fortify the Walls", icon: "🏰",
-    helps: "Raise stone curtain walls, towers and a gatehouse. Enemies must besiege you.",
-    goodAgainst: ["war"] },
-  { id: "army", name: "Raise a Standing Army", icon: "⚔️",
-    helps: "Train knights and men-at-arms. A strong army deters attack — or wins one.",
-    goodAgainst: ["war", "revolt"] },
-  { id: "guilds", name: "Charter Guilds & Markets", icon: "💰",
-    helps: "Licence guilds, hold weekly markets and annual fairs. Wealth flows in.",
-    goodAgainst: ["trade", "famine"] },
-  { id: "farming", name: "Improve the Land", icon: "🌾",
-    helps: "Three-field rotation, water mills and cleared land. The granary fills.",
-    goodAgainst: ["famine", "trade"] },
-  { id: "church", name: "Patronise the Church", icon: "⛪",
-    helps: "Fund a cathedral, monastery and hospitals. The Church blesses your rule.",
-    goodAgainst: ["papal", "plague"] },
-  { id: "marriage", name: "Forge Alliances", icon: "🤝",
-    helps: "Marry into neighbouring houses and sign treaties. Your borders grow safer.",
-    goodAgainst: ["war", "revolt"] },
-  { id: "hospitals", name: "Build Hospitals & Sanitation", icon: "🏥",
-    helps: "Pave streets, build drains and fund hospitals. Fewer die of disease.",
-    goodAgainst: ["plague", "famine"] }
+  { id: "walls", name: "Fortify the Walls", icon: "🏰", helps: "Raise stone curtain walls, towers and a gatehouse. Enemies must besiege you.", goodAgainst: ["war"] },
+  { id: "army", name: "Raise a Standing Army", icon: "⚔️", helps: "Train knights and men-at-arms. A strong army deters attack — or wins one.", goodAgainst: ["war", "revolt"] },
+  { id: "guilds", name: "Charter Guilds & Markets", icon: "💰", helps: "Licence guilds, hold weekly markets and annual fairs. Wealth flows in.", goodAgainst: ["trade", "famine"] },
+  { id: "farming", name: "Improve the Land", icon: "🌾", helps: "Three-field rotation, water mills and cleared land. The granary fills.", goodAgainst: ["famine", "trade"] },
+  { id: "church", name: "Patronise the Church", icon: "⛪", helps: "Fund a cathedral, monastery and hospitals. The Church blesses your rule.", goodAgainst: ["papal", "plague"] },
+  { id: "marriage", name: "Forge Alliances", icon: "🤝", helps: "Marry into neighbouring houses and sign treaties. Your borders grow safer.", goodAgainst: ["war", "revolt"] },
+  { id: "hospitals", name: "Build Hospitals & Sanitation", icon: "🏥", helps: "Pave streets, build drains and fund hospitals. Fewer die of disease.", goodAgainst: ["plague", "famine"] }
 ];
 
 const crisisOptions = [
-  { id: "war", name: "March to War", icon: "⚔️",
-    desc: "Refuse the tribute. Muster your knights and march on Verano before they can march on you.",
-    consequence: "The first year is likely to be brutal — but victory could make you legendary.",
-    modifier: -2, bonusScore: 4,
-    tag: "Dangerous", tagClass: "danger" },
-  { id: "fortify", name: "Fortify & Prepare", icon: "🏰",
-    desc: "Refuse the tribute. Man the walls, stock the granary and wait for the siege.",
-    consequence: "Safe and steady. Verano may not have the stomach for a long siege.",
-    modifier: +1, bonusScore: 1,
-    tag: "Safe", tagClass: "safe" },
-  { id: "alliance", name: "Marriage Alliance", icon: "🤝",
-    desc: "Offer your heir in marriage to a neighbouring house. Their army will defend you.",
-    consequence: "Reliable. Your new ally's knights will stand with you if war comes.",
-    modifier: +2, bonusScore: 2,
-    tag: "Safe", tagClass: "safe" },
-  { id: "tribute", name: "Pay the Tribute", icon: "💰",
-    desc: "Pay the 1,000 marks. Your merchants grumble, but the peace holds.",
-    consequence: "Peace — but your treasury is drained and your city looks weak.",
-    modifier: +3, bonusScore: -2,
-    tag: "Safe", tagClass: "safe" },
-  { id: "pope", name: "Appeal to the Pope", icon: "⛪",
-    desc: "Write to the Holy Father in Rome. Ask him to declare Verano's lord an enemy of the Church.",
-    consequence: "Uncertain. If Rome listens, your enemy faces excommunication. If not, you stand alone.",
-    modifier: 0, bonusScore: 3,
-    tag: "Risky", tagClass: "risky" },
-  { id: "mercenary", name: "Hire Mercenaries", icon: "🏹",
-    desc: "Send word to the mercenary companies. Your gold buys their swords for one campaign.",
-    consequence: "Costly but effective — mercenaries are skilled, but they may not stay loyal.",
-    modifier: -1, bonusScore: 2,
-    tag: "Risky", tagClass: "risky" }
+  { id: "war", name: "March to War", icon: "⚔️", desc: "Refuse the tribute. Muster your knights and march on Verano before they can march on you.", consequence: "The first year is likely to be brutal — but victory could make you legendary.", modifier: -2, bonusScore: 4, tag: "Dangerous", tagClass: "danger" },
+  { id: "fortify", name: "Fortify & Prepare", icon: "🏰", desc: "Refuse the tribute. Man the walls, stock the granary and wait for the siege.", consequence: "Safe and steady. Verano may not have the stomach for a long siege.", modifier: 1, bonusScore: 1, tag: "Safe", tagClass: "safe" },
+  { id: "alliance", name: "Marriage Alliance", icon: "🤝", desc: "Offer your heir in marriage to a neighbouring house. Their army will defend you.", consequence: "Reliable. Your new ally's knights will stand with you if war comes.", modifier: 2, bonusScore: 2, tag: "Safe", tagClass: "safe" },
+  { id: "tribute", name: "Pay the Tribute", icon: "💰", desc: "Pay the 1,000 marks. Your merchants grumble, but the peace holds.", consequence: "Peace — but your treasury is drained and your city looks weak.", modifier: 3, bonusScore: -2, tag: "Safe", tagClass: "safe" },
+  { id: "pope", name: "Appeal to the Pope", icon: "⛪", desc: "Write to the Holy Father in Rome. Ask him to declare Verano's lord an enemy of the Church.", consequence: "Uncertain. If Rome listens, your enemy faces excommunication. If not, you stand alone.", modifier: 0, bonusScore: 3, tag: "Risky", tagClass: "risky" },
+  { id: "mercenary", name: "Hire Mercenaries", icon: "🏹", desc: "Send word to the mercenary companies. Your gold buys their swords for one campaign.", consequence: "Costly but effective — mercenaries are skilled, but they may not stay loyal.", modifier: -1, bonusScore: 2, tag: "Risky", tagClass: "risky" }
 ];
 
-// Events grouped by type. Each event has a matching `type` so the
-// ruler's strategy "goodAgainst" list can be checked against it.
 const EVENTS_BY_TYPE = {
-  war: [
-    { type: "war", icon: "⚔️", name: "Siege of the City", text: "A rival lord lays siege to your walls." },
-    { type: "war", icon: "🐎", name: "Cavalry Raid", text: "Mounted knights burn your outlying farms." },
-    { type: "war", icon: "🔥", name: "Chevauchée", text: "An enemy army ravages the countryside." }
-  ],
-  plague: [
-    { type: "plague", icon: "💀", name: "The Black Death", text: "Plague sweeps through the crowded streets." },
-    { type: "plague", icon: "🤒", name: "Pestilence", text: "A fever spreads from the docks." },
-    { type: "plague", icon: "☠️", name: "The Great Mortality", text: "Bodies are buried in mass graves outside the walls." }
-  ],
-  famine: [
-    { type: "famine", icon: "🌾", name: "Crop Failure", text: "The harvest is ruined and the granary empties." },
-    { type: "famine", icon: "❄️", name: "The Great Famine", text: "Years of rain and cold destroy the crops." },
-    { type: "famine", icon: "🍞", name: "Bread Riots", text: "The people are hungry. Bread prices soar." }
-  ],
-  papal: [
-    { type: "papal", icon: "⛪", name: "Excommunication", text: "Rome excommunicates a rival — but the dispute spreads to you." },
-    { type: "papal", icon: "✝️", name: "The Pope Calls a Crusade", text: "The Pope demands knights and gold for a holy war." },
-    { type: "papal", icon: "📜", name: "A Disputed Election", text: "Two bishops claim your cathedral. Rome intervenes." }
-  ],
-  trade: [
-    { type: "trade", icon: "💰", name: "Market Boom", text: "A great fair fills your city with foreign merchants." },
-    { type: "trade", icon: "🚢", name: "Trade Disruption", text: "War at sea closes the trade routes." },
-    { type: "trade", icon: "🧵", name: "Guild Wealth", text: "Your wool and cloth guilds flourish." }
-  ],
-  revolt: [
-    { type: "revolt", icon: "🔥", name: "Peasants' Revolt", text: "The common people rise against your rule." },
-    { type: "revolt", icon: "🗡️", name: "Noble Conspiracy", text: "A powerful family plots to replace you." },
-    { type: "revolt", icon: "📢", name: "Town Uprising", text: "The townspeople demand a charter of their own." }
-  ]
+  war: [{ type: "war", icon: "⚔️", name: "Siege of the City", text: "A rival lord lays siege to your walls." }, { type: "war", icon: "🐎", name: "Cavalry Raid", text: "Mounted knights burn your outlying farms." }, { type: "war", icon: "🔥", name: "Chevauchée", text: "An enemy army ravages the countryside." }],
+  plague: [{ type: "plague", icon: "💀", name: "The Black Death", text: "Plague sweeps through the crowded streets." }, { type: "plague", icon: "🤒", name: "Pestilence", text: "A fever spreads from the docks." }, { type: "plague", icon: "☠️", name: "The Great Mortality", text: "Bodies are buried in mass graves outside the walls." }],
+  famine: [{ type: "famine", icon: "🌾", name: "Crop Failure", text: "The harvest is ruined and the granary empties." }, { type: "famine", icon: "❄️", name: "The Great Famine", text: "Years of rain and cold destroy the crops." }, { type: "famine", icon: "🍞", name: "Bread Riots", text: "The people are hungry. Bread prices soar." }],
+  papal: [{ type: "papal", icon: "⛪", name: "Excommunication", text: "Rome excommunicates a rival — but the dispute spreads to you." }, { type: "papal", icon: "✝️", name: "The Pope Calls a Crusade", text: "The Pope demands knights and gold for a holy war." }, { type: "papal", icon: "📜", name: "A Disputed Election", text: "Two bishops claim your cathedral. Rome intervenes." }],
+  trade: [{ type: "trade", icon: "💰", name: "Market Boom", text: "A great fair fills your city with foreign merchants." }, { type: "trade", icon: "🚢", name: "Trade Disruption", text: "War at sea closes the trade routes." }, { type: "trade", icon: "🧵", name: "Guild Wealth", text: "Your wool and cloth guilds flourish." }],
+  revolt: [{ type: "revolt", icon: "🔥", name: "Peasants' Revolt", text: "The common people rise against your rule." }, { type: "revolt", icon: "🗡️", name: "Noble Conspiracy", text: "A powerful family plots to replace you." }, { type: "revolt", icon: "📢", name: "Town Uprising", text: "The townspeople demand a charter of their own." }]
 };
 
-const LOCATION_CHANCE = {
-  coastal: { war: 1, trade: 1, plague: 1, famine: 0, papal: 0, revolt: 0 },
-  river:   { war: 0, trade: 1, plague: 0, famine: 1, papal: 0, revolt: 0 },
-  hilltop: { war: 1, trade: -1, plague: 0, famine: 0, papal: 0, revolt: 0 },
-  valley:  { war: 0, trade: 0, plague: 0, famine: 1, papal: 0, revolt: 0 },
-  forest:  { war: 0, trade: -1, plague: 0, famine: 1, papal: 0, revolt: 0 }
-};
+const LOCATION_CHANCE = { coastal: { war: 1, trade: 1, plague: 1, famine: 0, papal: 0, revolt: 0 }, river: { war: 0, trade: 1, plague: 0, famine: 1, papal: 0, revolt: 0 }, hilltop: { war: 1, trade: 0, plague: 0, famine: 0, papal: 0, revolt: 0 }, valley: { war: 0, trade: 0, plague: 0, famine: 1, papal: 0, revolt: 0 }, forest: { war: 0, trade: 0, plague: 0, famine: 1, papal: 0, revolt: 0 } };
+const WEATHER_ICONS = { excellent: "☀️", good: "🌤️", ok: "🌥️", mixed: "🌧️", bad: "⛈️", disaster: "🌩️" };
+
+// =====================================================
+// HISTORICAL CITIES DATABASE
+// =====================================================
+const historicalCities = [
+  {
+    name: "Venice", location: "coastal", ruler: "merchant", strategy: "guilds", crisis: "alliance", fate: "legendary",
+    why: "A maritime merchant republic built on trade, with a coastal port and a ruling merchant class — just like your city.",
+    features: [
+      "Built on a lagoon, with canals instead of roads — geography forced Venetians to become sailors and traders.",
+      "The Great Council and the doge governed the city — a stable republic that lasted over 1,000 years.",
+      "The state-owned Arsenale built both merchant galleys and warships, protecting Venetian trade.",
+      "Venice controlled trade between Europe and the Levant, becoming one of the wealthiest cities in medieval Europe."
+    ]
+  },
+  {
+    name: "Florence", location: "river", ruler: "council", strategy: "guilds", crisis: "pope", fate: "prosperous",
+    why: "A river city ruled by a merchant council, built on guilds and banking — and famous for its clashes with the Pope.",
+    features: [
+      "The Arno River powered mills and carried goods — but Florence was landlocked, so it relied on banking and wool manufacture.",
+      "The guilds (Arti) were the heart of Florentine politics and the economy — the Lana and Calimala guilds dominated the wool trade.",
+      "The city was governed by elected officials, though powerful families like the Medici often pulled the strings behind the scenes.",
+      "Florence clashed repeatedly with the papacy — popes used excommunication and interdict to try to control the city."
+    ]
+  },
+  {
+    name: "Milan", location: "valley", ruler: "monarch", strategy: "army", crisis: "war", fate: "stable",
+    why: "A wealthy inland city ruled by a single lord (the Visconti), famous for its fortifications and standing army.",
+    features: [
+      "The Visconti family ruled Milan as lords, building the Castello Sforzesco with walls up to 7 metres thick.",
+      "Milan invested heavily in fortifications and a paid army — the city was one of the largest citadels in Europe.",
+      "The city was a major financial and commercial centre, devising new banking practices.",
+      "Milan's rulers used military strength and strategic marriages to expand their territory and defend against rival city-states."
+    ]
+  },
+  {
+    name: "Siena", location: "hilltop", ruler: "council", strategy: "farming", crisis: "war", fate: "troubled",
+    why: "A hilltop city governed by an elected council of merchants and nobles, locked in a long rivalry with Florence.",
+    features: [
+      "Siena's hilltop topography gave it natural defences and shaped its layout.",
+      "The city was governed by the 'Nine' (1287–1355), a group of elected officials drawn from the merchant elite.",
+      "Siena was a major banking centre, with families like the Spannocchi and Chigi.",
+      "The Black Death (1348) devastated Siena — it killed half the population and ended the city's golden age."
+    ]
+  },
+  {
+    name: "Genoa", location: "coastal", ruler: "merchant", strategy: "trade", crisis: "tribute", fate: "troubled",
+    why: "A coastal merchant republic that prospered through trade — but was torn apart by factions and regime changes.",
+    features: [
+      "Genoa was a maritime republic whose wealth came from long-distance trade and naval power.",
+      "The city was governed by a merchant nobility, but factional fighting was constant — one account records 72 rebellions and changes of regime.",
+      "Genoa and Venice split the Mediterranean between them, competing fiercely for trade routes.",
+      "The city's prosperity depended on the sea — when trade routes shifted, Genoa's power declined."
+    ]
+  },
+  {
+    name: "Cologne", location: "river", ruler: "bishop", strategy: "church", crisis: "pope", fate: "stable",
+    why: "A river city ruled by a prince-archbishop, where the Church and the townspeople shared — and fought over — power.",
+    features: [
+      "Cologne sat on the Rhine, making it a major trade hub.",
+      "The prince-archbishop ruled as both a churchman and a territorial prince — but the townspeople increasingly demanded self-government.",
+      "Cologne Cathedral was the centre of religious life and a symbol of the city's wealth and power.",
+      "The city's citizens organised their own defence when threatened — a sign of growing civic independence."
+    ]
+  },
+  {
+    name: "Carcassonne", location: "hilltop", ruler: "monarch", strategy: "walls", crisis: "war", fate: "stable",
+    why: "A hilltop fortress with massive double walls, designed to withstand sieges — and it worked.",
+    features: [
+      "Carcassonne's fortifications consisted of two lines of walls and a castle, stretching over 3 km.",
+      "The outer wall was 1,600 metres long, with a 4-metre-deep moat and towers designed to make assault ladders unstable.",
+      "By 1270 the fortifications had made the city 'impregnable' — the Black Prince rode past in 1353 without attacking.",
+      "The walls were constantly modernised, with loopholes for crossbows and new gatehouses."
+    ]
+  },
+  {
+    name: "Constantinople", location: "coastal", ruler: "monarch", strategy: "walls", crisis: "war", fate: "ruined",
+    why: "A coastal capital protected by triple walls for centuries — until artillery finally broke through in 1453.",
+    features: [
+      "Constantinople's land walls were a triple line of fortifications about 5 miles long.",
+      "The walls withstood countless sieges for over 1,000 years — Attila the Hun, the Avars, the Arabs and the Bulgars all failed.",
+      "The city fell in 1204 to Crusaders who attacked from the sea, and again in 1453 to Mehmet the Conqueror's artillery.",
+      "The fall of Constantinople in 1453 is often used to mark the end of the medieval period."
+    ]
+  },
+  {
+    name: "Bruges", location: "coastal", ruler: "merchant", strategy: "guilds", crisis: "trade", fate: "prosperous",
+    why: "A coastal trading city whose guilds and cloth trade made it the 'Venice of the North'.",
+    features: [
+      "Bruges was a major port, linked to the sea by a canal, and hosted merchants from seventeen kingdoms.",
+      "The cloth trade was the foundation of Bruges' wealth — its wool and textiles were famous across Europe.",
+      "Guild halls and market halls dominated the city — the greatest was the Cloth Hall at Ypres.",
+      "Bruges' prosperity declined when the river Zwin silted up, cutting it off from the sea."
+    ]
+  },
+  {
+    name: "Novgorod", location: "forest", ruler: "merchant", strategy: "trade", crisis: "revolt", fate: "stable",
+    why: "A northern merchant republic ruled by a veche (assembly), whose wealth came from fur and forest trade.",
+    features: [
+      "Novgorod was a republic governed by the veche, an assembly of citizens that elected officials and decided on war and peace.",
+      "The posadnik (mayor) and tysiatskii (commander) shared power with the prince — the prince's authority was limited.",
+      "The city's wealth came from the fur trade and its control of northern forest routes.",
+      "Novgorod was a member of the Hanseatic League, trading with cities across northern Europe."
+    ]
+  },
+  {
+    name: "Dubrovnik (Ragusa)", location: "coastal", ruler: "council", strategy: "marriage", crisis: "tribute", fate: "stable",
+    why: "A small coastal republic that survived by diplomacy, tribute and alliances — not by conquest.",
+    features: [
+      "Dubrovnik's prosperity came from trade, connecting the Balkan hinterland with Mediterranean routes.",
+      "The city relied on diplomacy rather than military force — it paid tribute to powerful neighbours to secure peace.",
+      "Dubrovnik used its walls for defence, but its real strategy was playing one power off against another to maintain neutrality.",
+      "The city-state was ruled by a rector and a council, and it survived for centuries by balancing between Venice, Hungary and the Ottoman Empire."
+    ]
+  }
+];
 
 // =====================================================
 // STATE
@@ -682,11 +583,56 @@ const state = {
   cityName: "", rulerName: "",
   location: null, ruler: null, strategy: null, crisis: null,
   justifyLocation: "", justifyRuler: "", justifyStrategy: "", justifyCrisis: "",
-  years: [],        // array of 3 results
-  total: 0,
-  crisisBonus: 0
+  reflection: "",
+  years: [], total: 0, crisisBonus: 0,
+  parallelRevealed: false
 };
 let currentStep = 0;
+
+// =====================================================
+// PERSISTENT SCENE
+// =====================================================
+const scene = document.getElementById("sceneSvg");
+function updateScene() {
+  ["river","coast","hilltop","valley","forest"].forEach(loc => {
+    const g = scene.querySelector(`[data-layer="loc-${loc}"]`);
+    if (g) g.classList.toggle("visible", state.location && state.location.id === loc);
+  });
+  const cityLayer = scene.querySelector('[data-layer="city"]');
+  if (cityLayer) cityLayer.classList.toggle("visible", !!state.location);
+  ["monarch","council","bishop","merchant"].forEach(r => {
+    const g = scene.querySelector(`[data-layer="ruler-${r}"]`);
+    if (g) g.classList.toggle("visible", state.ruler && state.ruler.id === r);
+  });
+  ["walls","army","guilds","farming","church","marriage","hospitals"].forEach(s => {
+    const g = scene.querySelector(`[data-layer="strat-${s}"]`);
+    if (g) g.classList.toggle("visible", state.strategy && state.strategy.id === s);
+  });
+  ["war","fortify","alliance","tribute","pope","mercenary"].forEach(c => {
+    const g = scene.querySelector(`[data-layer="crisis-${c}"]`);
+    if (g) g.classList.toggle("visible", state.crisis && state.crisis.id === c);
+  });
+  state.years.forEach((y, i) => {
+    const g = scene.querySelector(`[data-layer="year-${i+1}"]`);
+    if (g) {
+      g.classList.add("visible");
+      const icon = g.querySelector(".year-icon");
+      if (icon) icon.textContent = WEATHER_ICONS[y.band] || "?";
+    }
+  });
+  updateSceneCaption();
+}
+function updateSceneCaption() {
+  const cap = document.getElementById("sceneCaption");
+  if (!cap) return;
+  if (state.years.length === 3) cap.textContent = "Your reign is complete. The chronicle awaits…";
+  else if (state.years.length > 0) cap.textContent = `Year ${state.years.length} recorded — the dice of fate still to roll…`;
+  else if (state.crisis) cap.textContent = `${state.cityName} has chosen: ${state.crisis.name}. Now the years will test your rule…`;
+  else if (state.strategy) cap.textContent = `${state.cityName} invests in ${state.strategy.name.toLowerCase()}…`;
+  else if (state.ruler) cap.textContent = `${state.rulerName} takes the throne of ${state.cityName}…`;
+  else if (state.location) cap.textContent = `${state.cityName} is founded as a ${state.location.name.toLowerCase()}.`;
+  else cap.textContent = "Your city-state awaits your first decision…";
+}
 
 // =====================================================
 // PROGRESS
@@ -713,7 +659,7 @@ function showStep(n) {
 }
 
 // =====================================================
-// STEP 1
+// STEP 0: NAMES
 // =====================================================
 const cityNameInput = document.getElementById("cityName");
 const rulerNameInput = document.getElementById("rulerName");
@@ -728,45 +674,37 @@ rulerNameInput.addEventListener("input", checkNames);
 next0.addEventListener("click", () => showStep(1));
 
 // =====================================================
-// STEP 2: LOCATION
+// STEP 1: LOCATION
 // =====================================================
 const locationGrid = document.getElementById("locationGrid");
 const next1 = document.getElementById("next1");
 const locationResearch = document.getElementById("locationResearch");
 const justifyLocation = document.getElementById("justifyLocation");
-
 locations.forEach(l => {
   const div = document.createElement("div");
   div.className = "option";
-  div.innerHTML = `
-    <span class="icon">${l.icon}</span>
-    <h3>${l.name}</h3>
-    <div class="meta">${l.desc}</div>
-    <div class="note">${l.note}</div>
-    <div class="warn">${l.risk}</div>`;
+  div.innerHTML = `<span class="icon">${l.icon}</span><h3>${l.name}</h3><div class="meta">${l.desc}</div><div class="note">${l.note}</div><div class="warn">${l.risk}</div>`;
   div.addEventListener("click", () => {
     locationGrid.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
     div.classList.add("selected");
     state.location = l;
     locationResearch.style.display = "block";
     checkLocationReady();
+    updateScene();
   });
   locationGrid.appendChild(div);
 });
-function checkLocationReady() {
-  next1.disabled = !(state.location && justifyLocation.value.trim().length >= 20);
-}
+function checkLocationReady() { next1.disabled = !(state.location && justifyLocation.value.trim().length >= 20); }
 justifyLocation.addEventListener("input", () => { state.justifyLocation = justifyLocation.value.trim(); checkLocationReady(); });
 next1.addEventListener("click", () => { renderRulers(); showStep(2); });
 
 // =====================================================
-// STEP 3: RULER
+// STEP 2: RULER
 // =====================================================
 const rulerGrid = document.getElementById("rulerGrid");
 const next2 = document.getElementById("next2");
 const rulerResearch = document.getElementById("rulerResearch");
 const justifyRuler = document.getElementById("justifyRuler");
-
 function renderRulers() {
   rulerGrid.innerHTML = "";
   state.ruler = null;
@@ -776,36 +714,29 @@ function renderRulers() {
   rulers.forEach(r => {
     const div = document.createElement("div");
     div.className = "option";
-    div.innerHTML = `
-      <span class="icon">${r.icon}</span>
-      <h3>${r.name}</h3>
-      <div class="meta">${r.desc}</div>
-      <div class="note">${r.note}</div>
-      <span class="tag ${r.tagClass}">${r.tag}</span>`;
+    div.innerHTML = `<span class="icon">${r.icon}</span><h3>${r.name}</h3><div class="meta">${r.desc}</div><div class="note">${r.note}</div><span class="tag ${r.tagClass}">${r.tag}</span>`;
     div.addEventListener("click", () => {
       rulerGrid.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
       div.classList.add("selected");
       state.ruler = r;
       rulerResearch.style.display = "block";
       checkRulerReady();
+      updateScene();
     });
     rulerGrid.appendChild(div);
   });
 }
-function checkRulerReady() {
-  next2.disabled = !(state.ruler && justifyRuler.value.trim().length >= 20);
-}
+function checkRulerReady() { next2.disabled = !(state.ruler && justifyRuler.value.trim().length >= 20); }
 justifyRuler.addEventListener("input", () => { state.justifyRuler = justifyRuler.value.trim(); checkRulerReady(); });
 next2.addEventListener("click", () => { renderStrategies(); showStep(3); });
 
 // =====================================================
-// STEP 4: STRATEGY
+// STEP 3: STRATEGY
 // =====================================================
 const strategyGrid = document.getElementById("strategyGrid");
 const next3 = document.getElementById("next3");
 const strategyResearch = document.getElementById("strategyResearch");
 const justifyStrategy = document.getElementById("justifyStrategy");
-
 function renderStrategies() {
   strategyGrid.innerHTML = "";
   state.strategy = null;
@@ -815,34 +746,29 @@ function renderStrategies() {
   strategies.forEach(s => {
     const div = document.createElement("div");
     div.className = "option";
-    div.innerHTML = `
-      <span class="icon">${s.icon}</span>
-      <h3>${s.name}</h3>
-      <div class="meta">${s.helps}</div>`;
+    div.innerHTML = `<span class="icon">${s.icon}</span><h3>${s.name}</h3><div class="meta">${s.helps}</div>`;
     div.addEventListener("click", () => {
       strategyGrid.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
       div.classList.add("selected");
       state.strategy = s;
       strategyResearch.style.display = "block";
       checkStrategyReady();
+      updateScene();
     });
     strategyGrid.appendChild(div);
   });
 }
-function checkStrategyReady() {
-  next3.disabled = !(state.strategy && justifyStrategy.value.trim().length >= 20);
-}
+function checkStrategyReady() { next3.disabled = !(state.strategy && justifyStrategy.value.trim().length >= 20); }
 justifyStrategy.addEventListener("input", () => { state.justifyStrategy = justifyStrategy.value.trim(); checkStrategyReady(); });
 next3.addEventListener("click", () => { renderCrises(); showStep(4); });
 
 // =====================================================
-// STEP 5: CRISIS
+// STEP 4: CRISIS
 // =====================================================
 const crisisGrid = document.getElementById("crisisGrid");
 const next4 = document.getElementById("next4");
 const crisisResearch = document.getElementById("crisisResearch");
 const justifyCrisis = document.getElementById("justifyCrisis");
-
 function renderCrises() {
   crisisGrid.innerHTML = "";
   state.crisis = null;
@@ -852,35 +778,24 @@ function renderCrises() {
   crisisOptions.forEach(c => {
     const div = document.createElement("div");
     div.className = "option";
-    div.innerHTML = `
-      <span class="icon">${c.icon}</span>
-      <h3>${c.name}</h3>
-      <div class="meta">${c.desc}</div>
-      <div class="note">${c.consequence}</div>
-      <span class="tag ${c.tagClass}">${c.tag}</span>`;
+    div.innerHTML = `<span class="icon">${c.icon}</span><h3>${c.name}</h3><div class="meta">${c.desc}</div><div class="note">${c.consequence}</div><span class="tag ${c.tagClass}">${c.tag}</span>`;
     div.addEventListener("click", () => {
       crisisGrid.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
       div.classList.add("selected");
       state.crisis = c;
       crisisResearch.style.display = "block";
       checkCrisisReady();
+      updateScene();
     });
     crisisGrid.appendChild(div);
   });
 }
-function checkCrisisReady() {
-  next4.disabled = !(state.crisis && justifyCrisis.value.trim().length >= 20);
-}
+function checkCrisisReady() { next4.disabled = !(state.crisis && justifyCrisis.value.trim().length >= 20); }
 justifyCrisis.addEventListener("input", () => { state.justifyCrisis = justifyCrisis.value.trim(); checkCrisisReady(); });
-next4.addEventListener("click", () => {
-  // Apply the crisis's final-score bonus immediately (e.g. tribute -2, war +4)
-  state.crisisBonus = state.crisis.bonusScore;
-  resetYears();
-  showStep(5);
-});
+next4.addEventListener("click", () => { state.crisisBonus = state.crisis.bonusScore; resetYears(); showStep(5); });
 
 // =====================================================
-// STEP 6: THREE YEARS
+// STEP 5: THREE YEARS
 // =====================================================
 const rollBtn = document.getElementById("rollBtn");
 const next5 = document.getElementById("next5");
@@ -906,93 +821,41 @@ function resetYears() {
     dice.classList.remove("rolling","final");
     card.querySelector(".year-result").innerHTML = '<span class="rolling-text">Awaiting your fate</span>';
   });
+  ["year-1","year-2","year-3"].forEach((id) => {
+    const g = scene.querySelector(`[data-layer="${id}"]`);
+    if (g) g.classList.remove("visible");
+  });
 }
-
 function pickEvent(baseType) {
-  // 75% chance the event matches the kind of threat the strategy is
-  // meant to handle (based on the city's location and the ruler's focus);
-  // 25% chance of an unexpected event category.
   let type = baseType;
-  if (Math.random() > 0.75) {
-    const allTypes = Object.keys(EVENTS_BY_TYPE);
-    type = allTypes[Math.floor(Math.random() * allTypes.length)];
-  }
+  if (Math.random() > 0.75) { const all = Object.keys(EVENTS_BY_TYPE); type = all[Math.floor(Math.random()*all.length)]; }
   const pool = EVENTS_BY_TYPE[type];
-  return pool[Math.floor(Math.random() * pool.length)];
+  return pool[Math.floor(Math.random()*pool.length)];
 }
-
-// Which event category should probably hit first?
-// Based on the crisis choice and the location.
 function getPrimaryThreat() {
-  // Crisis choice can override the location threat
-  const crisisThreat = {
-    war: "war",
-    fortify: "war",
-    alliance: "war",
-    tribute: "war",
-    pope: "papal",
-    mercenary: "war"
-  };
-  if (state.crisis && Math.random() < 0.5) {
-    return crisisThreat[state.crisis.id] || "war";
-  }
-  // Otherwise use location-weighted table
+  const crisisThreat = { war:"war", fortify:"war", alliance:"war", tribute:"war", pope:"papal", mercenary:"war" };
+  if (state.crisis && Math.random() < 0.5) return crisisThreat[state.crisis.id] || "war";
   const weights = LOCATION_CHANCE[state.location.id] || {};
-  const entries = Object.entries(weights).filter(([, w]) => w > 0);
+  const entries = Object.entries(weights).filter(([,w]) => w > 0);
   if (entries.length === 0) return "war";
-  const chosen = entries[Math.floor(Math.random() * entries.length)];
-  return chosen[0];
+  return entries[Math.floor(Math.random()*entries.length)][0];
 }
-
-function rollD20() {
-  return Math.floor(Math.random() * 20) + 1;
-}
+function rollD20() { return Math.floor(Math.random()*20)+1; }
 
 function computeOutcome(roll, yearNum) {
   const baseType = getPrimaryThreat();
   const event = pickEvent(baseType);
   const matched = state.strategy.goodAgainst.includes(event.type);
-
-  // Bonuses:
-  //   +2 if strategy matches the event
-  //   +2 (Year 1 only) from the crisis choice (if positive)
-  //   -1 if strategy doesn't match
   const strategyBonus = matched ? 2 : -1;
   const crisisMod = (yearNum === 1 && state.crisis) ? state.crisis.modifier : 0;
   const adjusted = roll + strategyBonus + crisisMod;
-
   let score, band, message;
-  if (adjusted >= 18) {
-    score = 3; band = "excellent";
-    message = matched
-      ? "A golden year. Your strategy turned the threat aside and the city flourished."
-      : "A lucky year — the weather or your enemies were kind, not your strategy.";
-  } else if (adjusted >= 14) {
-    score = 2; band = "good";
-    message = matched
-      ? "A strong year. Your strategy gave the city the edge."
-      : "A decent year, but not thanks to your strategy.";
-  } else if (adjusted >= 10) {
-    score = 1; band = "ok";
-    message = matched
-      ? "A mixed year — but your strategy reduced the damage."
-      : "Mixed fortunes. Your strategy didn't really help.";
-  } else if (adjusted >= 6) {
-    score = 0; band = "mixed";
-    message = matched
-      ? "A difficult year. Your strategy helped you break even."
-      : "A hard year, and your strategy didn't help.";
-  } else if (adjusted >= 3) {
-    score = -1; band = "bad";
-    message = matched
-      ? "A grim year. Even your strategy couldn't prevent losses."
-      : "A bad year. Your strategy was poorly suited to this event.";
-  } else {
-    score = -2; band = "disaster";
-    message = matched
-      ? "A devastating year. Even the best planning can't stop fate."
-      : "Disaster. Your strategy was the wrong tool for this threat.";
-  }
+  if (adjusted >= 18) { score = 3; band = "excellent"; message = matched ? "A golden year. Your strategy turned the threat aside." : "A lucky year — the weather or your enemies were kind."; }
+  else if (adjusted >= 14) { score = 2; band = "good"; message = matched ? "A strong year. Your strategy gave the city the edge." : "A decent year, but not thanks to your strategy."; }
+  else if (adjusted >= 10) { score = 1; band = "ok"; message = matched ? "A mixed year — but your strategy reduced the damage." : "Mixed fortunes. Your strategy didn't really help."; }
+  else if (adjusted >= 6) { score = 0; band = "mixed"; message = matched ? "A difficult year. Your strategy helped you break even." : "A hard year, and your strategy didn't help."; }
+  else if (adjusted >= 3) { score = -1; band = "bad"; message = matched ? "A grim year. Even your strategy couldn't prevent losses." : "A bad year. Your strategy was poorly suited to this event."; }
+  else { score = -2; band = "disaster"; message = matched ? "A devastating year. Even the best planning can't stop fate." : "Disaster. Your strategy was the wrong tool for this threat."; }
   return { roll, event, matched, strategyBonus, crisisMod, adjusted, score, band, message };
 }
 
@@ -1000,144 +863,93 @@ function rollYear(yearNum) {
   const card = document.getElementById(`year-${yearNum}`);
   const diceEl = card.querySelector(".year-dice");
   const resultEl = card.querySelector(".year-result");
-
   card.classList.remove("pending");
   diceEl.classList.add("rolling");
   resultEl.innerHTML = '<span class="rolling-text">Rolling the dice of fate...</span>';
-
   let ticks = 0;
   const interval = setInterval(() => {
     diceEl.textContent = rollD20();
     ticks++;
-    if (ticks >= 12) {
-      clearInterval(interval);
-      finishRoll(yearNum, card, diceEl, resultEl);
-    }
+    if (ticks >= 12) { clearInterval(interval); finishRoll(yearNum, card, diceEl, resultEl); }
   }, 80);
 }
 
 function finishRoll(yearNum, card, diceEl, resultEl) {
-  // One roll → used for dice face, display, and score. No re-rolling.
   const roll = rollD20();
   const outcome = computeOutcome(roll, yearNum);
-
   diceEl.textContent = roll;
   diceEl.classList.remove("rolling");
   diceEl.classList.add("final");
   card.classList.add(outcome.band);
-
   const bonusParts = [];
   if (outcome.strategyBonus === 2) bonusParts.push("+2 strategy");
   if (outcome.strategyBonus === -1) bonusParts.push("−1 mismatch");
   if (outcome.crisisMod !== 0) bonusParts.push(`${outcome.crisisMod > 0 ? "+" : ""}${outcome.crisisMod} crisis`);
-
   resultEl.innerHTML = `
     <div class="event-display">${outcome.event.icon}</div>
     <div style="font-weight:700;">${outcome.event.name}</div>
-    <div class="roll-display">Rolled ${roll}${bonusParts.length ? " (" + bonusParts.join(", ") + ")" : ""} = ${outcome.adjusted}</div>
-    <div class="delta-display ${outcome.score >= 0 ? "positive" : "negative"}">
-      ${outcome.score >= 0 ? "+" : ""}${outcome.score} pts
-    </div>
+    <div class="roll-display">Rolled ${roll}${bonusParts.length ? " ("+bonusParts.join(", ")+")" : ""} = ${outcome.adjusted}</div>
+    <div class="delta-display ${outcome.score >= 0 ? "positive" : "negative"}">${outcome.score >= 0 ? "+" : ""}${outcome.score} pts</div>
     <div class="message-display">${outcome.message}</div>
-    <div class="match-badge ${outcome.matched ? "" : "miss"}">
-      ${outcome.matched ? "✓ Strategy answered the threat" : "✗ Strategy didn't match the threat"}
-    </div>`;
-
+    <div class="match-badge ${outcome.matched ? "" : "miss"}">${outcome.matched ? "✓ Strategy answered the threat" : "✗ Strategy didn't match the threat"}</div>`;
   state.years.push({ year: yearNum, ...outcome });
   state.total += outcome.score;
   updateRunningScore();
-
-  if (yearNum < 3) {
-    rollBtn.textContent = `Roll Year ${yearNum + 1} 🎲`;
-  } else {
-    rollBtn.textContent = "Your reign is over ✓";
-    rollBtn.disabled = true;
-    next5.disabled = false;
-  }
+  updateScene();
+  if (yearNum < 3) rollBtn.textContent = `Roll Year ${yearNum+1} 🎲`;
+  else { rollBtn.textContent = "Your reign is over ✓"; rollBtn.disabled = true; next5.disabled = false; }
 }
-
 function updateRunningScore() {
   runningScoreEl.textContent = (state.total >= 0 ? "+" : "") + state.total;
   runningScoreEl.className = "score-value " + (state.total > 0 ? "positive" : state.total < 0 ? "negative" : "");
-  const pct = Math.max(0, Math.min(100, ((state.total + 6) / 15) * 100));
+  const pct = Math.max(0, Math.min(100, ((state.total+6)/15)*100));
   runningBarEl.style.width = pct + "%";
   runningBarEl.style.background = state.total < 0 ? "#ff9e8e" : "#ffd97a";
 }
-
-rollBtn.addEventListener("click", () => {
-  if (currentYearIndex >= 3) return;
-  currentYearIndex++;
-  rollYear(currentYearIndex);
-});
-
+rollBtn.addEventListener("click", () => { if (currentYearIndex >= 3) return; currentYearIndex++; rollYear(currentYearIndex); });
 next5.addEventListener("click", () => { renderSummary(); showStep(6); });
 
 // =====================================================
-// STEP 7: CHRONICLE
+// STEP 6: CHRONICLE
 // =====================================================
 function renderSummary() {
   const s = state;
   const el = document.getElementById("summary");
-
   const finalTotal = s.total + s.crisisBonus;
-
   let band, bandLabel;
   if (finalTotal >= 10) { band = "legendary"; bandLabel = "🏆 A Legendary Reign"; }
   else if (finalTotal >= 6) { band = "prosperous"; bandLabel = "🌳 A Prosperous Reign"; }
   else if (finalTotal >= 2) { band = "stable"; bandLabel = "🏛️ A Stable Reign"; }
   else if (finalTotal >= -2) { band = "troubled"; bandLabel = "🌧️ A Troubled Reign"; }
   else { band = "ruined"; bandLabel = "💀 A Ruined City"; }
-
   const yearItems = s.years.map(r => `
     <div class="event-item ${r.band}">
-      <strong>Year ${r.year}: ${r.event.icon} ${r.event.name}</strong>
-      — rolled ${r.roll}, scored ${r.score >= 0 ? "+" : ""}${r.score}
+      <strong>Year ${r.year}: ${r.event.icon} ${r.event.name}</strong> — rolled ${r.roll}, scored ${r.score >= 0 ? "+" : ""}${r.score}
       <div style="font-size:0.82rem;color:var(--brown-light);margin-top:2px;">${r.event.text}</div>
     </div>`).join("");
-
   el.innerHTML = `
     <h3>${escapeHtml(s.cityName)}</h3>
     <div class="subtitle">The Chronicle of ${escapeHtml(s.rulerName)}</div>
     <dl>
-      <dt><span class="icon">${s.location.icon}</span> Location</dt>
-      <dd>${s.location.name} — ${s.location.desc}</dd>
-      <dt>Why this location</dt>
-      <dd>${s.justifyLocation ? escapeHtml(s.justifyLocation) : "<em>Not provided</em>"}</dd>
-
-      <dt><span class="icon">${s.ruler.icon}</span> Form of Rule</dt>
-      <dd>${s.ruler.name} — ${s.ruler.desc}</dd>
-      <dt>Why this rule</dt>
-      <dd>${s.justifyRuler ? escapeHtml(s.justifyRuler) : "<em>Not provided</em>"}</dd>
-
-      <dt><span class="icon">${s.strategy.icon}</span> Grand Strategy</dt>
-      <dd>${s.strategy.name} — ${s.strategy.helps}</dd>
-      <dt>Evidence for this strategy</dt>
-      <dd>${s.justifyStrategy ? escapeHtml(s.justifyStrategy) : "<em>Not provided</em>"}</dd>
-
-      <dt><span class="icon">${s.crisis.icon}</span> The Crisis of Verano</dt>
-      <dd>Response: ${s.crisis.name}. ${s.crisis.consequence}</dd>
-      <dt>Justification</dt>
-      <dd>${s.justifyCrisis ? escapeHtml(s.justifyCrisis) : "<em>Not provided</em>"}</dd>
-
+      <dt><span class="icon">${s.location.icon}</span> Location</dt><dd>${s.location.name} — ${s.location.desc}</dd>
+      <dt>Why this location</dt><dd>${s.justifyLocation ? escapeHtml(s.justifyLocation) : "<em>Not provided</em>"}</dd>
+      <dt><span class="icon">${s.ruler.icon}</span> Form of Rule</dt><dd>${s.ruler.name} — ${s.ruler.desc}</dd>
+      <dt>Why this rule</dt><dd>${s.justifyRuler ? escapeHtml(s.justifyRuler) : "<em>Not provided</em>"}</dd>
+      <dt><span class="icon">${s.strategy.icon}</span> Grand Strategy</dt><dd>${s.strategy.name} — ${s.strategy.helps}</dd>
+      <dt>Evidence for this strategy</dt><dd>${s.justifyStrategy ? escapeHtml(s.justifyStrategy) : "<em>Not provided</em>"}</dd>
+      <dt><span class="icon">${s.crisis.icon}</span> The Crisis of Verano</dt><dd>Response: ${s.crisis.name}. ${s.crisis.consequence}</dd>
+      <dt>Justification</dt><dd>${s.justifyCrisis ? escapeHtml(s.justifyCrisis) : "<em>Not provided</em>"}</dd>
       <dt><span class="icon">⚔️</span> Three Years of Your Reign</dt>
-      <dd>
-        <div class="events-list">${yearItems}</div>
-        <p style="margin-top:12px;">
-          Years total: <strong>${s.total >= 0 ? "+" : ""}${s.total}</strong>
-          &nbsp;·&nbsp; Crisis legacy: <strong>${s.crisisBonus >= 0 ? "+" : ""}${s.crisisBonus}</strong>
-          &nbsp;·&nbsp; <strong>Final: ${finalTotal >= 0 ? "+" : ""}${finalTotal}</strong>
-        </p>
+      <dd><div class="events-list">${yearItems}</div>
+        <p style="margin-top:12px;">Years total: <strong>${s.total >= 0 ? "+" : ""}${s.total}</strong> · Crisis legacy: <strong>${s.crisisBonus >= 0 ? "+" : ""}${s.crisisBonus}</strong> · <strong>Final: ${finalTotal >= 0 ? "+" : ""}${finalTotal}</strong></p>
       </dd>
     </dl>
-    <div class="badge ${band}">${bandLabel}</div>
-  `;
-
+    <div class="badge ${band}">${bandLabel}</div>`;
   if (finalTotal >= 6) launchConfetti();
 }
 
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, m =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
 }
 
 function launchConfetti() {
@@ -1145,24 +957,121 @@ function launchConfetti() {
   for (let i = 0; i < 30; i++) {
     const c = document.createElement("div");
     c.className = "confetti";
-    c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-    c.style.left = Math.random() * 100 + "vw";
-    c.style.animationDelay = Math.random() * 0.8 + "s";
-    c.style.animationDuration = (2 + Math.random() * 2) + "s";
+    c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left = Math.random()*100 + "vw";
+    c.style.animationDelay = Math.random()*0.8 + "s";
+    c.style.animationDuration = (2+Math.random()*2) + "s";
     document.body.appendChild(c);
     setTimeout(() => c.remove(), 5000);
   }
 }
 
+// =====================================================
+// STEP 6 -> 7
+// =====================================================
+document.getElementById("next6").addEventListener("click", () => {
+  const ref = document.getElementById("reflectionText");
+  if (ref) state.reflection = ref.value.trim();
+  showStep(7);
+});
+
+// =====================================================
+// STEP 7: REFLECTION & HISTORICAL PARALLEL
+// =====================================================
+function findHistoricalParallel() {
+  const s = state;
+  const finalTotal = s.total + s.crisisBonus;
+  let fateBand;
+  if (finalTotal >= 10) fateBand = "legendary";
+  else if (finalTotal >= 6) fateBand = "prosperous";
+  else if (finalTotal >= 2) fateBand = "stable";
+  else if (finalTotal >= -2) fateBand = "troubled";
+  else fateBand = "ruined";
+
+  const scored = historicalCities.map(city => {
+    let score = 0;
+    if (city.location === s.location.id) score += 2;
+    if (city.ruler === s.ruler.id) score += 2;
+    if (city.strategy === s.strategy.id) score += 2;
+    if (city.crisis === s.crisis.id) score += 1;
+    if (city.fate === fateBand) score += 2;
+    return { city, score };
+  });
+  scored.sort((a,b) => b.score - a.score);
+  return scored[0].city;
+}
+
+document.getElementById("revealParallelBtn").addEventListener("click", (e) => {
+  e.preventDefault();
+  console.log("Reveal button clicked");
+
+  const s = state;
+  s.reflection = document.getElementById("reflectionText").value.trim();
+  console.log("Reflection length:", s.reflection.length);
+  console.log("State:", s);
+
+  const errorEl = document.getElementById("reflectionError");
+
+  if (s.reflection.length < 20) {
+    errorEl.textContent =
+      "Please write at least a sentence or two of reflection first — you currently have " +
+      s.reflection.length +
+      " characters. Click the button again once you have typed a bit more.";
+    errorEl.style.display = "block";
+    return;
+  }
+
+  errorEl.style.display = "none";
+
+  try {
+    const city = findHistoricalParallel();
+    console.log("Matched city:", city.name);
+
+    const resultEl = document.getElementById("parallelResult");
+    resultEl.style.display = "block";
+    resultEl.innerHTML = `
+      <div class="parallel-card">
+        <h3>${city.name}</h3>
+        <div class="why">${city.why}</div>
+        <ul class="feature-list">
+          ${city.features.map(f => `<li>${f}</li>`).join("")}
+        </ul>
+        <div class="research-prompt">
+          <strong>🔍 Now research this city</strong>
+          <p>Choose ONE of the features above and answer:</p>
+          <ul>
+            <li>How did this feature help ${city.name} thrive — or fail?</li>
+            <li>What does it tell us about how medieval city-states worked?</li>
+            <li>How does it compare to the choices you made?</li>
+          </ul>
+          <div class="sources">Suggested sources: Britannica — ${city.name}; BBC Bitesize — Medieval City-States; UNESCO World Heritage Centre; your textbook.</div>
+        </div>
+      </div>`;
+
+    document.getElementById("revealParallelBtn").style.display = "none";
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    console.error("Error revealing parallel:", err);
+    errorEl.textContent =
+      "There was an error generating your historical parallel. Please try refreshing the page (your answers will be lost) or copy your work first.";
+    errorEl.style.display = "block";
+  }
+});
+
+document.getElementById("restartBtn2").addEventListener("click", () => {
+  if (!confirm("Begin a new reign? This will clear all your answers.")) return;
+  location.reload();
+});
+
+// =====================================================
+// COPY / PRINT / RESTART
+// =====================================================
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const s = state;
   const finalTotal = s.total + s.crisisBonus;
-  const yearLines = s.years.map(r =>
-    `  Year ${r.year}: ${r.event.name} — rolled ${r.roll}, scored ${r.score >= 0 ? "+" : ""}${r.score}`
-  ).join("\n");
-
+  const yearLines = s.years.map(r => `  Year ${r.year}: ${r.event.name} — rolled ${r.roll}, scored ${r.score >= 0 ? "+" : ""}${r.score}`).join("\n");
   const text =
 `CHRONICLE OF ${s.cityName.toUpperCase()}
 The reign of ${s.rulerName}
@@ -1187,15 +1096,12 @@ ${yearLines}
 Years total: ${s.total >= 0 ? "+" : ""}${s.total}
 Crisis legacy: ${s.crisisBonus >= 0 ? "+" : ""}${s.crisisBonus}
 FINAL LEGACY: ${finalTotal >= 0 ? "+" : ""}${finalTotal}`;
-
   try {
     await navigator.clipboard.writeText(text);
     const msg = document.getElementById("copyMsg");
     msg.style.display = "block";
     setTimeout(() => msg.style.display = "none", 2500);
-  } catch (e) {
-    alert("Copy failed — please select and copy manually.");
-  }
+  } catch (e) { alert("Copy failed — please select and copy manually."); }
 });
 
 document.getElementById("restartBtn").addEventListener("click", () => {
@@ -1206,6 +1112,8 @@ document.getElementById("restartBtn").addEventListener("click", () => {
 document.querySelectorAll("[data-back]").forEach(btn => {
   btn.addEventListener("click", () => showStep(currentStep - 1));
 });
+
+updateScene();
 </script>
 </body>
 </html>
